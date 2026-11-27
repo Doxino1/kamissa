@@ -1,5 +1,6 @@
 "use client";
 
+import { useVilles } from "@/lib/villes-context";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BadgeCheck } from "lucide-react";
@@ -18,7 +19,6 @@ interface ArtisteRow {
   verified: boolean;
 }
 
-const VILLES: Ville[] = ["Paris", "Athènes"];
 
 // Avatars en accents terre, attribués à tour de rôle.
 const AVATAR_TONES = [
@@ -32,6 +32,7 @@ const AVATAR_TONES = [
 
 export function ArtistesTab() {
   const t = useT();
+  const VILLES = useVilles();
   const [villeFilter, setVilleFilter] = useState<Ville | "">("");
   const [artistes, setArtistes] = useState<ArtisteRow[] | null>(null);
   const [userId, setUserId] = useState<string | null>(null);

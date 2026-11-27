@@ -1,5 +1,6 @@
 "use client";
 
+import { useVilles } from "@/lib/villes-context";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -12,7 +13,6 @@ import { SignOutButton } from "@/components/SignOutButton";
 import { pillClass } from "@/components/EventFilterBar";
 import { PageHeader, TAB_NUMBER, tabNumber } from "@/components/PageHeader";
 
-const VILLES: Ville[] = ["Paris", "Athènes"];
 
 // Formulaire Racines : libellés en petites capitales, champs soulignés saisis
 // en serif, sections séparées par des filets.
@@ -27,6 +27,7 @@ const SWITCH_LABEL = "text-[13px] font-semibold uppercase tracking-[0.08em]";
 
 export default function ParametresPage() {
   const { locale, setLocale, t } = useLocale();
+  const VILLES = useVilles();
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);

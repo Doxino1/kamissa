@@ -1,5 +1,6 @@
 "use client";
 
+import { useVilles } from "@/lib/villes-context";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -24,13 +25,13 @@ interface ReplyTarget {
   nom: string;
 }
 
-const VILLES: Ville[] = ["Paris", "Athènes"];
-const BCP47_TAGS: Record<string, string> = { fr: "fr-FR", en: "en-US", el: "el-GR" };
+const BCP47_TAGS: Record<string, string> = { fr: "fr-FR", en: "en-US", el: "el-GR", nl: "nl-NL" };
 
 const ACTION = "min-h-8 text-xs font-semibold uppercase tracking-[0.1em]";
 
 export function CommunityChatTab() {
   const { locale, t } = useLocale();
+  const VILLES = useVilles();
   const router = useRouter();
   const [userId, setUserId] = useState<string | null>(null);
   const [ville, setVille] = useState<Ville | null>(null);

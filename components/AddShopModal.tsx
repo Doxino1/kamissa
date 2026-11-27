@@ -1,5 +1,6 @@
 "use client";
 
+import { useVilles } from "@/lib/villes-context";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { useState } from "react";
 import { Modal } from "./Modal";
@@ -20,6 +21,7 @@ export function AddShopModal({
   onAdded: () => void;
 }) {
   const t = useT();
+  const VILLES = useVilles();
   const { showToast } = useToast();
   const [nom, setNom] = useState("");
   const [shopVille, setShopVille] = useState<Ville>(ville);
@@ -91,7 +93,7 @@ export function AddShopModal({
           onChange={(e) => setShopVille(e.target.value as Ville)}
           className={FIELD_INPUT}
         >
-          {(["Paris", "Athènes"] as Ville[]).map((v) => (
+          {VILLES.map((v) => (
             <option key={v} value={v}>
               {t.villeLabels[v]}
             </option>

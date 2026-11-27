@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import { useLocale } from "@/lib/i18n/context";
+import { isVille } from "@/lib/types";
 import { TEXT_ACTION, DANGER_ACTION } from "@/lib/form-styles";
 
 interface Member {
@@ -73,7 +74,7 @@ export function ModeratorsSection({ currentUserId }: { currentUserId: string | n
           <div key={mod.id} className={ROW}>
             <p className="font-display text-[24px] leading-tight">
               {mod.nom ?? "—"}
-              {mod.ville && <span className="ml-2 text-sm text-foreground-muted">{t.villeLabels[mod.ville as "Paris"] ?? mod.ville}</span>}
+              {mod.ville && <span className="ml-2 text-sm text-foreground-muted">{(isVille(mod.ville) ? t.villeLabels[mod.ville] : mod.ville)}</span>}
             </p>
             {mod.id === currentUserId ? (
               <span className="text-xs uppercase tracking-[0.1em] text-foreground-muted">{m.you}</span>
@@ -110,7 +111,7 @@ export function ModeratorsSection({ currentUserId }: { currentUserId: string | n
           <div key={member.id} className={ROW}>
             <p className="text-[17px]">
               {member.nom ?? "—"}
-              {member.ville && <span className="ml-2 text-sm text-foreground-muted">{t.villeLabels[member.ville as "Paris"] ?? member.ville}</span>}
+              {member.ville && <span className="ml-2 text-sm text-foreground-muted">{(isVille(member.ville) ? t.villeLabels[member.ville] : member.ville)}</span>}
             </p>
             {isModerator(member.id) ? (
               <span className="text-xs uppercase tracking-[0.1em] text-foreground-muted">{m.already}</span>

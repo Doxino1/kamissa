@@ -1,5 +1,6 @@
 "use client";
 
+import { CITY_CENTERS } from "@/lib/timezone";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { useEffect, useMemo } from "react";
 import { MapContainer, TileLayer, useMap } from "react-leaflet";
@@ -16,10 +17,7 @@ import { shopCategoryColor } from "@/lib/shop-colors";
 import { useT } from "@/lib/i18n/context";
 
 // Repères carrés à la couleur de la catégorie, numérotés comme la liste.
-const CITY_CENTER: Record<Ville, [number, number]> = {
-  Paris: [48.8566, 2.3522],
-  Athènes: [37.9838, 23.7275],
-};
+const CITY_CENTER = CITY_CENTERS;
 
 interface Shop {
   id: string;

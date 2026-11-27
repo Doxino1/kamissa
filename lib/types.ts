@@ -9,7 +9,18 @@ export type CoutType = "gratuit" | "payant";
 // annonces, cf. contrainte SQL cout_not_on_annonce (migration 0035).
 export const EVENT_TYPES_WITH_COST: EventType[] = ["vernissage", "expo", "workshop", "open_call", "residency"];
 
-export type Ville = "Paris" | "Athènes";
+// Villes de Kamissa : la seule liste à modifier pour en ajouter une (puis ses
+// entrées dans VILLE_TIMEZONES, CITY_CENTERS et villeLabels, que TypeScript
+// réclame). Une ville de HIDDEN_VILLES n'est proposée qu'aux modérateurs, le
+// temps de la préparer : la sortir de cette liste suffit pour l'ouvrir à tous.
+export const ALL_VILLES = ["Paris", "Athènes", "Amsterdam"] as const;
+export type Ville = (typeof ALL_VILLES)[number];
+export const HIDDEN_VILLES: readonly Ville[] = ["Amsterdam"];
+export const PUBLIC_VILLES: Ville[] = ALL_VILLES.filter((v) => !HIDDEN_VILLES.includes(v));
+
+export function isVille(value: unknown): value is Ville {
+  return typeof value === "string" && (ALL_VILLES as readonly string[]).includes(value);
+}
 
 export interface ArtEvent {
   id: string;
@@ -30,6 +41,8 @@ export interface ArtEvent {
   titreEl?: string | null;
   descriptionEn?: string | null;
   descriptionEl?: string | null;
+  titreNl?: string | null;
+  descriptionNl?: string | null;
 }
 
 // Valeurs canoniques stockées en base — l'affichage localisé vit dans

@@ -1,5 +1,6 @@
 "use client";
 
+import { useVilles } from "@/lib/villes-context";
 import { useState } from "react";
 import { VILLE_TIMEZONES } from "@/lib/timezone";
 import { useT } from "@/lib/i18n/context";
@@ -7,7 +8,6 @@ import { FIELD_HINT, FIELD_INPUT, FIELD_LABEL, FIELD_TEXTAREA, PRIMARY_BUTTON } 
 import { EVENT_TYPE_SQUARE_STYLES } from "./EventTypeBadge";
 import { AnnouncementSubtype, CoutType, DISCIPLINES, EventType, EVENT_TYPES_WITH_COST, Ville } from "@/lib/types";
 
-const VILLES: Ville[] = ["Paris", "Athènes"];
 
 export interface EventFormValues {
   titre: string;
@@ -62,6 +62,7 @@ export function EventForm({
   onRecurrenceChange,
 }: EventFormProps) {
   const t = useT();
+  const VILLES = useVilles();
   const [values, setValues] = useState<EventFormValues>(initial);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);

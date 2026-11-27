@@ -5,6 +5,7 @@ import { TopNav } from "@/components/TopNav";
 import { PublicFooter } from "@/components/PublicFooter";
 import { LocaleProvider } from "@/lib/i18n/context";
 import { ToastProvider } from "@/lib/toast-context";
+import { VillesProvider } from "@/lib/villes-context";
 import { createClient } from "@/lib/supabase/server";
 import "./globals.css";
 
@@ -62,10 +63,12 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col">
         <LocaleProvider>
           <ToastProvider>
+            <VillesProvider isModerator={isModerator}>
             <TopNav show={!!user} userId={user?.id ?? null} isModerator={isModerator} />
             <div className={`flex-1 ${user ? "pb-16 md:pb-0" : ""}`}>{children}</div>
             <BottomNav show={!!user} isModerator={isModerator} />
             {!user && <PublicFooter />}
+            </VillesProvider>
           </ToastProvider>
         </LocaleProvider>
       </body>

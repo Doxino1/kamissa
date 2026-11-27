@@ -1,5 +1,6 @@
 "use client";
 
+import { useVilles } from "@/lib/villes-context";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -8,7 +9,6 @@ import { pillClass } from "@/components/EventFilterBar";
 import { META, PRIMARY_BUTTON, TEXT_ACTION } from "@/lib/form-styles";
 import { DISCIPLINES, MATCHING_TAGS, MatchingTag, PROFILE_TYPES, ProfileType, Ville } from "@/lib/types";
 
-const VILLES: Ville[] = ["Paris", "Athènes"];
 const TOTAL_STEPS = 5;
 
 const STEP_TITLE = "font-display text-[clamp(2.5rem,8vw,4.5rem)] leading-none";
@@ -27,6 +27,7 @@ function optionClass(active: boolean) {
 
 export default function OnboardingPage() {
   const t = useT();
+  const VILLES = useVilles();
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [saving, setSaving] = useState(false);

@@ -1,5 +1,6 @@
 "use client";
 
+import { useVilles } from "@/lib/villes-context";
 import { safeHttpUrl } from "@/lib/safe-url";
 import { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
@@ -38,7 +39,6 @@ export interface Shop {
   soumis_par: string | null;
 }
 
-const VILLES: Ville[] = ["Paris", "Athènes"];
 const PAGE_SIZE = 6;
 type MobileView = "liste" | "carte";
 
@@ -46,6 +46,7 @@ export const SHOP_SELECT = "id, nom, ville, adresse, description, lien, discipli
 
 export default function BoutiquesPage() {
   const t = useT();
+  const VILLES = useVilles();
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const [mobileView, setMobileView] = useState<MobileView>("liste");
   const [ville, setVille] = useState<Ville>("Paris");

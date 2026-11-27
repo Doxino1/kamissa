@@ -1,5 +1,6 @@
 "use client";
 
+import { isVille } from "@/lib/types";
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -162,7 +163,7 @@ export default function ArtisteProfilPage({ params }: { params: Promise<{ id: st
 
   const isOwn = viewerId === profile.id;
   const disciplineLabels = profile.disciplines.map((d) => t.disciplineLabels[d] ?? d);
-  const ville = t.villeLabels[profile.ville as "Paris" | "Athènes"] ?? profile.ville;
+  const ville = (isVille(profile.ville) ? t.villeLabels[profile.ville] : profile.ville);
   const subtitle = [disciplineLabels.join(", ").toLowerCase(), ville].filter(Boolean).join(", ");
   const showPortfolio = profile.portfolio_public || isOwn;
   const showPosts = profile.posts_public || isOwn;

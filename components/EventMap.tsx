@@ -1,5 +1,6 @@
 "use client";
 
+import { CITY_CENTERS } from "@/lib/timezone";
 import { useEffect, useMemo, useRef } from "react";
 import { MapContainer, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
@@ -22,10 +23,7 @@ import { isOngoing } from "@/lib/event-dates";
 // Repères carrés à la couleur de la catégorie, numérotés comme la liste
 // ( 01 ), ( 02 )… Le repère survolé (depuis la carte ou depuis la liste)
 // grossit pour confirmer visuellement la correspondance liste <-> carte.
-const CITY_CENTER: Record<Ville, [number, number]> = {
-  Paris: [48.8566, 2.3522],
-  Athènes: [37.9838, 23.7275],
-};
+const CITY_CENTER = CITY_CENTERS;
 
 type EventWithCoords = ArtEvent & { lat: number; lng: number; n: number };
 

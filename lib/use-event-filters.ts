@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { eventEndTime, eventSortTime } from "./event-dates";
 import { ArtEvent, CoutType, EventType, Ville } from "./types";
+import { useVilles } from "./villes-context";
 
 // Les filtres survivent au retour depuis une fiche d'événement (stockage de
 // session, propre à l'onglet) ; la ville est en plus retenue d'une visite à
@@ -10,7 +11,6 @@ import { ArtEvent, CoutType, EventType, Ville } from "./types";
 // rebasculer depuis Paris à chaque fois.
 const SESSION_KEY = "kamissa_event_filters";
 const VILLE_KEY = "kamissa_ville";
-const VILLES: Ville[] = ["Paris", "Athènes"];
 
 type Saved = { ville?: Ville; types?: EventType[]; disciplines?: string[]; cout?: CoutType | ""; query?: string };
 
@@ -28,6 +28,8 @@ function readSaved(): Saved {
 // état, même logique de filtrage, pour que les deux vues restent toujours
 // cohérentes entre elles sans dupliquer le code.
 export function useEventFilters(allEvents: ArtEvent[], now: number) {
+  // Une ville mémorisée mais plus proposée (ville cachée) est ignorée.
+  const VILLES = useVilles();
   const [ville, setVille] = useState<Ville>("Paris");
   const [types, setTypes] = useState<EventType[]>([]);
   const [disciplines, setDisciplines] = useState<string[]>([]);
@@ -49,7 +51,7 @@ export function useEventFilters(allEvents: ArtEvent[], now: number) {
       setRestored(true);
     }
     restore();
-  }, []);
+  }, [VILLES]);
 
   useEffect(() => {
     if (!restored) return;

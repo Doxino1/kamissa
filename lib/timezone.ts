@@ -3,6 +3,14 @@ import type { Ville } from "./types.ts";
 export const VILLE_TIMEZONES: Record<Ville, string> = {
   Paris: "Europe/Paris",
   Athènes: "Europe/Athens",
+  Amsterdam: "Europe/Amsterdam",
+};
+
+// Centre des cartes (événements et boutiques) pour chaque ville.
+export const CITY_CENTERS: Record<Ville, [number, number]> = {
+  Paris: [48.8566, 2.3522],
+  Athènes: [37.9838, 23.7275],
+  Amsterdam: [52.3676, 4.9041],
 };
 
 // Convertit une date/heure saisie comme heure locale d'une ville (indépendamment
@@ -62,6 +70,7 @@ const BCP47_TAGS: Record<string, string> = {
   fr: "fr-FR",
   en: "en-US",
   el: "el-GR",
+  nl: "nl-NL",
 };
 
 export function formatInVille(

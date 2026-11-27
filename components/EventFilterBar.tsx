@@ -1,11 +1,11 @@
 "use client";
 
+import { useVilles } from "@/lib/villes-context";
 import { Filter, Search, X } from "lucide-react";
 import { useT } from "@/lib/i18n/context";
-import { CoutType, DISCIPLINES, EventType, Ville } from "@/lib/types";
+import { CoutType, DISCIPLINES, EventType } from "@/lib/types";
 import type { EventFilters } from "@/lib/use-event-filters";
 
-const VILLES: Ville[] = ["Paris", "Athènes"];
 
 // Pilule Racines : contour fin, pleine noire quand elle est active.
 export function pillClass(active: boolean) {
@@ -29,6 +29,7 @@ function toggleValue<T>(list: T[], value: T): T[] {
 // comportement, pour que les deux vues restent cohérentes.
 export function EventFilterBar({ filters }: { filters: EventFilters }) {
   const t = useT();
+  const VILLES = useVilles();
   const {
     ville,
     setVille,

@@ -1,3 +1,4 @@
+import { isVille } from "@/lib/types";
 import { NextRequest, NextResponse } from "next/server";
 import { requireModerator } from "@/lib/moderation";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -50,7 +51,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     !(EVENT_TYPES as string[]).includes(type) ||
     !discipline ||
     !(DISCIPLINES as readonly string[]).includes(discipline) ||
-    (ville !== "Paris" && ville !== "Athènes")
+    !isVille(ville)
   ) {
     return NextResponse.json({ error: "Champs invalides" }, { status: 400 });
   }
