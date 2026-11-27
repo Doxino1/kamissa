@@ -3,11 +3,12 @@
 import { BackLink, PageHeader } from "@/components/PageHeader";
 import { useLocale } from "@/lib/i18n/context";
 
-const BACK: Record<string, string> = { fr: "Retour", en: "Back", el: "Πίσω" };
+const BACK: Record<string, string> = { fr: "Retour", en: "Back", el: "Πίσω", nl: "Terug" };
 const TITLE: Record<string, string> = {
   fr: "Politique de confidentialité",
   en: "Privacy policy",
   el: "Πολιτική απορρήτου",
+  nl: "Privacybeleid",
 };
 
 function FR() {
@@ -256,6 +257,106 @@ function EN() {
   );
 }
 
+function NL() {
+  return (
+    <>
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Verwerkingsverantwoordelijke</h2>
+        <p className="mt-2 text-text-soft">
+          De uitgever van de site (zie het colofon) is verantwoordelijk voor de verwerking van de hier beschreven gegevens.
+          <br />
+          Contact:{" "}
+          <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Welke gegevens en waarom</h2>
+        <ul className="mt-2 flex flex-col gap-2 text-text-soft">
+          <li>
+            <strong className="text-foreground">Account en profiel</strong> — e-mailadres, naam, stad, discipline(s), soort profiel, bio, voorkeurstaal: nodig om je account aan te maken en je relevante inhoud per stad en discipline te tonen.
+          </li>
+          <li>
+            <strong className="text-foreground">Bewaarde evenementen / &ldquo;ik ga&rdquo;</strong> — om je evenementen te tonen in &ldquo;Mijn evenementen&rdquo; en in de wekelijkse e-mail.
+          </li>
+          <li>
+            <strong className="text-foreground">Inhoud die je plaatst</strong> — ingestuurde evenementen of winkels, posts, portfolio, berichten in de communitygroep en de reacties daarop: getoond volgens de zichtbaarheid die je kiest (openbaar/privé voor portfolio en posts).
+          </li>
+          <li>
+            <strong className="text-foreground">Locatie van evenementen en winkels</strong> — als er bij het insturen een adres wordt ingevuld, wordt het via de gratis dienst Nominatim/OpenStreetMap omgezet in coördinaten, alleen voor weergave op de kaart. Het gaat om het adres van de locatie, nooit om jouw persoonlijke locatie: de site bepaalt nooit de locatie van zijn gebruikers.
+          </li>
+          <li>
+            <strong className="text-foreground">Sociale links (optioneel)</strong> — als je je Instagram-, TikTok- of Twitter-gebruikersnaam invult, wordt die op je openbare profiel getoond.
+          </li>
+          <li>
+            <strong className="text-foreground">Meldingen en blokkeringen</strong> — als je een andere gebruiker meldt of blokkeert, wordt die informatie bewaard voor de moderatie.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Rechtsgrond</h2>
+        <p className="mt-2 text-text-soft">
+          De verwerking is gebaseerd op de uitvoering van de dienst die je gebruikt door een account aan te maken (werking van de site, matching, community). De wekelijkse e-mail wordt standaard naar actieve accounts gestuurd; je kunt hem op elk moment uitzetten in Instellingen.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Wie heeft toegang tot deze gegevens</h2>
+        <ul className="mt-2 flex flex-col gap-2 text-text-soft">
+          <li>
+            <strong className="text-foreground">Supabase</strong> — host de database, de authenticatie en de bestanden (afbeeldingen).
+          </li>
+          <li>
+            <strong className="text-foreground">Resend</strong> — verstuurt de wekelijkse e-mail (ontvangt je e-mailadres en de inhoud ervan).
+          </li>
+          <li>
+            <strong className="text-foreground">Vercel</strong> — host de site (zie het colofon).
+          </li>
+          <li>
+            <strong className="text-foreground">Nominatim / OpenStreetMap</strong> — zet de adressen van evenementen en winkels om in coördinaten (ontvangt alleen het ingevulde adres, geen persoonsgegevens).
+          </li>
+        </ul>
+        <p className="mt-2 text-text-soft">Deze gegevens worden nooit verkocht of voor reclame gebruikt.</p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Bewaartermijn</h2>
+        <p className="mt-2 text-text-soft">
+          Je gegevens worden bewaard zolang je account bestaat. Als je je account verwijdert, worden je profiel en al je privé-inhoud (posts, portfolio, bibliotheek, berichten, tags, volgrelaties) definitief verwijderd. Evenementen die je hebt gepubliceerd blijven zichtbaar (ze zijn al met de community gedeeld), maar zijn niet meer aan je account gekoppeld.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Je rechten</h2>
+        <p className="mt-2 text-text-soft">
+          Op grond van de AVG heb je recht op inzage, rectificatie, wissing en overdraagbaarheid van je gegevens.
+        </p>
+        <ul className="mt-2 flex flex-col gap-1 text-text-soft">
+          <li>
+            <strong className="text-foreground">Rectificatie</strong> — pas je profiel rechtstreeks aan in Instellingen.
+          </li>
+          <li>
+            <strong className="text-foreground">Overdraagbaarheid</strong> — download een kopie van je gegevens in JSON-formaat via Instellingen → Mijn gegevens downloaden.
+          </li>
+          <li>
+            <strong className="text-foreground">Wissing</strong> — verwijder je account definitief via Instellingen → Mijn account verwijderen.
+          </li>
+          <li>
+            <strong className="text-foreground">Ander verzoek</strong> — schrijf naar{" "}
+            <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+            .
+          </li>
+        </ul>
+      </section>
+    </>
+  );
+}
+
 function EL() {
   return (
     <>
@@ -392,6 +493,7 @@ export function ConfidentialiteContent() {
         {locale === "fr" && <FR />}
         {locale === "en" && <EN />}
         {locale === "el" && <EL />}
+        {locale === "nl" && <NL />}
       </div>
     </div>
   );

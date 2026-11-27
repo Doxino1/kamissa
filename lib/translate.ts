@@ -1,6 +1,6 @@
 import { createAdminClient } from "./supabase/admin";
 
-type DeeplTargetLang = "EN" | "EL";
+type DeeplTargetLang = "EN-GB" | "EL" | "NL";
 
 const URL_RE = /https?:\/\/[^\s<>"]+/g;
 
@@ -83,11 +83,14 @@ export async function translateEventBatch(ids: string[]): Promise<void> {
 
     if (!event) return;
 
-    const [titreEn, titreEl, descriptionEn, descriptionEl] = await Promise.all([
-      translateText(event.titre, "EN"),
+    const description = event.description;
+    const [titreEn, titreEl, titreNl, descriptionEn, descriptionEl, descriptionNl] = await Promise.all([
+      translateText(event.titre, "EN-GB"),
       translateText(event.titre, "EL"),
-      event.description ? translateText(event.description, "EN") : Promise.resolve(null),
-      event.description ? translateText(event.description, "EL") : Promise.resolve(null),
+      translateText(event.titre, "NL"),
+      description ? translateText(description, "EN-GB") : Promise.resolve(null),
+      description ? translateText(description, "EL") : Promise.resolve(null),
+      description ? translateText(description, "NL") : Promise.resolve(null),
     ]);
 
     await admin
@@ -97,6 +100,8 @@ export async function translateEventBatch(ids: string[]): Promise<void> {
         titre_el: titreEl,
         description_en: descriptionEn,
         description_el: descriptionEl,
+        titre_nl: titreNl,
+        description_nl: descriptionNl,
       })
       .in("id", ids);
   } catch (err) {

@@ -5,7 +5,7 @@ Les emails partent par Resend (SMTP personnalisé, « Kamissa » `<no-reply@kami
 
 ## Principe
 
-- **Langue** : Supabase n'a qu'un modèle par type d'email. Chaque modèle contient donc les trois langues et choisit d'après `user_metadata.langue` (`fr`, `en`, `el`). Cette valeur est renseignée à l'inscription avec la langue affichée, puis mise à jour quand la personne change de langue dans l'app (`lib/i18n/context.tsx`). Sans valeur, c'est le français.
+- **Langue** : Supabase n'a qu'un modèle par type d'email. Chaque modèle contient donc les quatre langues et choisit d'après `user_metadata.langue` (`fr`, `en`, `el`, `nl` ; néerlandais ajouté le 23/11 pour Amsterdam, à recoller dans Supabase). Cette valeur est renseignée à l'inscription avec la langue affichée, puis mise à jour quand la personne change de langue dans l'app (`lib/i18n/context.tsx`). Sans valeur, c'est le français.
 - **Lien** : les liens pointent vers `/auth/confirm` avec `token_hash`. La route vérifie le jeton côté serveur (`app/auth/confirm/route.ts`) : le lien marche même ouvert dans un autre navigateur que celui de la demande (app Gmail, Safari…). Un lien expiré ou déjà utilisé renvoie vers `/login?error=lien_invalide`, qui l'explique.
 - `{{ .SiteURL }}` vaut `https://www.kamissa.app` (Authentication → URL Configuration).
 
@@ -16,7 +16,7 @@ Les emails partent par Resend (SMTP personnalisé, « Kamissa » `<no-reply@kami
 **Subject**
 
 ```
-{{ $l := or .Data.langue "fr" }}{{ if eq $l "en" }}Reset your Kamissa password{{ else if eq $l "el" }}Επαναφορά κωδικού Kamissa{{ else }}Réinitialise ton mot de passe Kamissa{{ end }}
+{{ $l := or .Data.langue "fr" }}{{ if eq $l "en" }}Reset your Kamissa password{{ else if eq $l "el" }}Επαναφορά κωδικού Kamissa{{ else if eq $l "nl" }}Stel je Kamissa-wachtwoord opnieuw in{{ else }}Réinitialise ton mot de passe Kamissa{{ end }}
 ```
 
 **Message body (HTML)**
@@ -41,6 +41,11 @@ Les emails partent par Resend (SMTP personnalisé, « Kamissa » `<no-reply@kami
     <p style="margin:0 0 28px;font-size:15px;line-height:1.6;color:#3d3a34;">Ζήτησες επαναφορά του κωδικού σου στο Kamissa. Πάτησε το κουμπί για να επιλέξεις νέο κωδικό. Ο σύνδεσμος λειτουργεί μία φορά και λήγει σε μία ώρα.</p>
     <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/auth/reset-password" style="display:inline-block;padding:16px 30px;border-radius:999px;background:#12110e;color:#fdfcf9;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;">Νέος κωδικός</a>
     <p style="margin:28px 0 0;font-size:13px;line-height:1.6;color:#6e6a61;">Αν δεν το ζήτησες εσύ, αγνόησε αυτό το email: ο κωδικός σου δεν θα αλλάξει.</p>
+    {{ else if eq $l "nl" }}
+    <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:34px;line-height:1.1;">Nieuw wachtwoord</h1>
+    <p style="margin:0 0 28px;font-size:15px;line-height:1.6;color:#3d3a34;">Je hebt gevraagd om je Kamissa-wachtwoord opnieuw in te stellen. Klik op de knop hieronder om een nieuw wachtwoord te kiezen. De link werkt één keer en verloopt na een uur.</p>
+    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/auth/reset-password" style="display:inline-block;padding:16px 30px;border-radius:999px;background:#12110e;color:#fdfcf9;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;">Nieuw wachtwoord kiezen</a>
+    <p style="margin:28px 0 0;font-size:13px;line-height:1.6;color:#6e6a61;">Heb je hier niet om gevraagd? Dan kun je deze e-mail negeren: je wachtwoord blijft hetzelfde.</p>
     {{ else }}
     <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:34px;line-height:1.1;">Réinitialise ton mot de passe</h1>
     <p style="margin:0 0 28px;font-size:15px;line-height:1.6;color:#3d3a34;">Tu as demandé à réinitialiser ton mot de passe Kamissa. Clique sur le bouton ci-dessous pour en choisir un nouveau. Le lien ne fonctionne qu'une fois et expire au bout d'une heure.</p>
@@ -58,7 +63,7 @@ Les emails partent par Resend (SMTP personnalisé, « Kamissa » `<no-reply@kami
 **Subject**
 
 ```
-{{ $l := or .Data.langue "fr" }}{{ if eq $l "en" }}Confirm your Kamissa account{{ else if eq $l "el" }}Επιβεβαίωσε τον λογαριασμό σου στο Kamissa{{ else }}Confirme ton compte Kamissa{{ end }}
+{{ $l := or .Data.langue "fr" }}{{ if eq $l "en" }}Confirm your Kamissa account{{ else if eq $l "el" }}Επιβεβαίωσε τον λογαριασμό σου στο Kamissa{{ else if eq $l "nl" }}Bevestig je Kamissa-account{{ else }}Confirme ton compte Kamissa{{ end }}
 ```
 
 **Message body (HTML)**
@@ -83,6 +88,11 @@ Les emails partent par Resend (SMTP personnalisé, « Kamissa » `<no-reply@kami
     <p style="margin:0 0 28px;font-size:15px;line-height:1.6;color:#3d3a34;">Ένα τελευταίο βήμα: επιβεβαίωσε τη διεύθυνση email σου για να ενεργοποιήσεις τον λογαριασμό σου.</p>
     <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/" style="display:inline-block;padding:16px 30px;border-radius:999px;background:#12110e;color:#fdfcf9;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;">Επιβεβαίωση email</a>
     <p style="margin:28px 0 0;font-size:13px;line-height:1.6;color:#6e6a61;">Αν δεν δημιούργησες λογαριασμό, αγνόησε αυτό το email.</p>
+    {{ else if eq $l "nl" }}
+    <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:34px;line-height:1.1;">Welkom bij Kamissa</h1>
+    <p style="margin:0 0 28px;font-size:15px;line-height:1.6;color:#3d3a34;">Nog één stap: bevestig je e-mailadres om je account te activeren.</p>
+    <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/" style="display:inline-block;padding:16px 30px;border-radius:999px;background:#12110e;color:#fdfcf9;font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;">Mijn e-mailadres bevestigen</a>
+    <p style="margin:28px 0 0;font-size:13px;line-height:1.6;color:#6e6a61;">Heb je geen account aangemaakt? Dan kun je deze e-mail negeren.</p>
     {{ else }}
     <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:34px;line-height:1.1;">Bienvenue chez Kamissa</h1>
     <p style="margin:0 0 28px;font-size:15px;line-height:1.6;color:#3d3a34;">Dernière étape : confirme ton adresse email pour activer ton compte.</p>

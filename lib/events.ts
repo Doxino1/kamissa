@@ -19,6 +19,8 @@ interface EventRow {
   titre_el: string | null;
   description_en: string | null;
   description_el: string | null;
+  titre_nl: string | null;
+  description_nl: string | null;
 }
 
 export function mapEventRow(row: EventRow): ArtEvent {
@@ -41,5 +43,7 @@ export function mapEventRow(row: EventRow): ArtEvent {
     titreEl: row.titre_el,
     descriptionEn: row.description_en,
     descriptionEl: row.description_el,
+    titreNl: row.titre_nl,
+    descriptionNl: row.description_nl,
   };
 }

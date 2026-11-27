@@ -3,11 +3,12 @@
 import { BackLink, PageHeader } from "@/components/PageHeader";
 import { useLocale } from "@/lib/i18n/context";
 
-const BACK: Record<string, string> = { fr: "Retour", en: "Back", el: "Πίσω" };
+const BACK: Record<string, string> = { fr: "Retour", en: "Back", el: "Πίσω", nl: "Terug" };
 const TITLE: Record<string, string> = {
   fr: "Mentions légales",
   en: "Legal notice",
   el: "Νομική σημείωση",
+  nl: "Colofon",
 };
 
 function FR() {
@@ -169,6 +170,74 @@ function EN() {
   );
 }
 
+function NL() {
+  return (
+    <>
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Uitgever van de site</h2>
+        <p className="mt-2 text-text-soft">
+          De site Kamissa wordt op niet-professionele, persoonlijke en vrijwillige basis uitgegeven door een particulier die wordt aangeduid met het pseudoniem <strong className="text-foreground">Doxino</strong>.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Op grond van artikel 6-III-2° van de Franse wet nr. 2004-575 van 21 juni 2004 (LCEN) mag de uitgever van een niet-professionele site tegenover het publiek anoniem blijven, mits hij zijn identificatiegegevens aan zijn hostingprovider heeft verstrekt. Deze gegevens kunnen worden meegedeeld aan elke gerechtelijke autoriteit die erom verzoekt.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Contact met de uitgever:{" "}
+          <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Gegevens</h2>
+        <p className="mt-2 text-text-soft">
+          Een deel van de evenementen in Parijs komt uit de dataset <a href="https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">“Que faire à Paris”</a> van de Stad Parijs, onder de Open Database License (ODbL). Een deel van de winkels in Parijs komt uit de <a href="https://opendata.apur.org/datasets/Apur::bdcom-2023" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">Parijse winkeldatabase (BDCOM 2023)</a> van het Atelier parisien d&rsquo;urbanisme (Apur), onder de ODbL; hun adressen worden aangevuld met de Franse <a href="https://adresse.data.gouv.fr" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">Base adresse nationale</a> (Licence Ouverte 2.0).
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Hosting</h2>
+        <p className="mt-2 text-text-soft">
+          De site wordt gehost door:
+          <br />
+          Vercel Inc.
+          <br />
+          440 N Barranca Ave #4133
+          <br />
+          Covina, CA 91723 — Verenigde Staten
+          <br />
+          <a href="https://vercel.com" target="_blank" rel="noreferrer" className="underline hover:text-foreground">
+            vercel.com
+          </a>
+        </p>
+        <p className="mt-2 text-text-soft">
+          De database, de authenticatie en de bestandsopslag worden beheerd door Supabase. Zie het privacybeleid voor meer informatie over subverwerkers en de verwerkte gegevens.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Intellectueel eigendom</h2>
+        <p className="mt-2 text-text-soft">
+          De structuur, het ontwerp en de originele teksten van de site zijn eigendom van de uitgever, tenzij anders vermeld. Inhoud die door gebruikers wordt geplaatst (evenementen, winkels, posts, portfolio, berichten) blijft eigendom van de respectieve auteurs, die er volledig verantwoordelijk voor blijven — zie de gebruiksvoorwaarden.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Aansprakelijkheid</h2>
+        <p className="mt-2 text-text-soft">
+          De uitgever streeft naar juiste informatie op de site, zonder dit te kunnen garanderen. De site berust deels op inhoud die door gebruikers wordt ingestuurd (evenementen, advertenties, winkels, berichten); deze inhoud wordt gemodereerd, maar kan niet volledig worden gecontroleerd vóór publicatie. Zie de gebruiksvoorwaarden voor de werking van moderatie en meldingen.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Toepasselijk recht</h2>
+        <p className="mt-2 text-text-soft">Op dit colofon is het Franse recht van toepassing.</p>
+      </section>
+    </>
+  );
+}
+
 function EL() {
   return (
     <>
@@ -260,6 +329,7 @@ export function MentionsLegalesContent() {
         {locale === "fr" && <FR />}
         {locale === "en" && <EN />}
         {locale === "el" && <EL />}
+        {locale === "nl" && <NL />}
       </div>
     </div>
   );

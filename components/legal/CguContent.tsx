@@ -3,11 +3,12 @@
 import { BackLink, PageHeader } from "@/components/PageHeader";
 import { useLocale } from "@/lib/i18n/context";
 
-const BACK: Record<string, string> = { fr: "Retour", en: "Back", el: "Πίσω" };
+const BACK: Record<string, string> = { fr: "Retour", en: "Back", el: "Πίσω", nl: "Terug" };
 const TITLE: Record<string, string> = {
   fr: "Conditions générales d'utilisation",
   en: "Terms of use",
   el: "Όροι χρήσης",
+  nl: "Gebruiksvoorwaarden",
 };
 
 function FR() {
@@ -194,6 +195,86 @@ function EN() {
   );
 }
 
+function NL() {
+  return (
+    <>
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Doel</h2>
+        <p className="mt-2 text-text-soft">
+          Kamissa is een gratis dienst die het ontdekken van kunstevenementen centraliseert, kunstenaars met elkaar in contact brengt en een lokale community biedt, in Parijs en Athene. Wie de site gebruikt, aanvaardt deze voorwaarden volledig.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Account</h2>
+        <p className="mt-2 text-text-soft">
+          Een account aanmaken is gratis en vereist een geldig e-mailadres. Je bent verantwoordelijk voor het geheimhouden van je inloggegevens en voor de activiteit vanuit je account.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Inhoud geplaatst door gebruikers</h2>
+        <p className="mt-2 text-text-soft">
+          Je bent als enige verantwoordelijk voor de inhoud die je plaatst (evenementen, winkels, posts, portfolio, berichten, reacties). Deze inhoud moet relevant blijven voor de community (kunst, evenementen, materiaal, uitwisseling tussen kunstenaars) en de wet en de rechten van anderen respecteren.
+        </p>
+        <p className="mt-2 text-text-soft">Verboden zijn met name:</p>
+        <ul className="mt-2 list-disc pl-5 text-text-soft">
+          <li>spam, ongevraagde reclame en inhoud die niets met het onderwerp te maken heeft;</li>
+          <li>intimidatie, discriminerende uitlatingen of identiteitsfraude;</li>
+          <li>illegale inhoud of inhoud die inbreuk maakt op de rechten van derden.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Informatie uit openbare bronnen</h2>
+        <p className="mt-2 text-text-soft">
+          Een deel van de evenementen, winkels en gratis dagen wordt door Kamissa verzameld uit openbare bronnen (websites van locaties en organisatoren, culturele agenda&rsquo;s, open data), waarvan de link op elke pagina staat. Deze informatie is indicatief: data, openingstijden, prijzen en toegangsvoorwaarden kunnen veranderen, dus controleer ze bij de organisator voordat je gaat.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Organiseer je een evenement of beheer je een locatie die op Kamissa staat en wil je een correctie of verwijdering? Schrijf naar <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a> en we handelen het snel af.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Moderatie</h2>
+        <p className="mt-2 text-text-soft">
+          Ingestuurde evenementen en winkels worden vóór publicatie gecontroleerd (automatisch voor vertrouwde bijdragers, anders handmatig). Alle inhoud — ook posts en berichten — kan door de community worden gemeld en door een moderator worden verwijderd als ze niet aan deze voorwaarden voldoet.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Advertenties en transacties tussen gebruikers</h2>
+        <p className="mt-2 text-text-soft">
+          Met het type &ldquo;Advertentie&rdquo; (kunstwerk, materiaal of een atelierplek om te delen) kunnen gebruikers met elkaar in contact komen, maar de site neemt nooit deel aan de transactie: geen enkele betaling wordt door het platform verwerkt, gefaciliteerd of gegarandeerd. Elke uitwisseling (verkoop, schenking, delen van een atelierplek) gebeurt rechtstreeks tussen de betrokkenen, op hun eigen verantwoordelijkheid.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Opschorting en verwijdering van een account</h2>
+        <p className="mt-2 text-text-soft">
+          Bij een duidelijke schending van deze voorwaarden kan een account worden opgeschort of verwijderd. Je kunt je eigen account op elk moment verwijderen via Instellingen.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Eigendom van Kamissa</h2>
+        <p className="mt-2 text-text-soft">
+          De naam en het merk Kamissa, het logo, het ontwerp van de app, de teksten en de broncode zijn eigendom van de uitgever van Kamissa en worden beschermd door het auteursrecht en het merkenrecht. Elke gehele of gedeeltelijke reproductie, kopie of hergebruik zonder schriftelijke toestemming is verboden. Inhoud die door gebruikers wordt geplaatst, blijft hun eigendom, onder de hierboven beschreven voorwaarden.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Wijzigingen van de dienst</h2>
+        <p className="mt-2 text-text-soft">
+          De site is een persoonlijk project in ontwikkeling; de functies kunnen veranderen. Deze voorwaarden kunnen worden bijgewerkt — de geldende versie is altijd de versie op deze pagina.
+        </p>
+      </section>
+    </>
+  );
+}
+
 function EL() {
   return (
     <>
@@ -301,6 +382,7 @@ export function CguContent() {
         {locale === "fr" && <FR />}
         {locale === "en" && <EN />}
         {locale === "el" && <EL />}
+        {locale === "nl" && <NL />}
       </div>
     </div>
   );
