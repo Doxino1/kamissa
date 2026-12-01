@@ -3,12 +3,16 @@
 import { BackLink, PageHeader } from "@/components/PageHeader";
 import { useLocale } from "@/lib/i18n/context";
 
-const BACK: Record<string, string> = { fr: "Retour", en: "Back", el: "Πίσω", nl: "Terug" };
+const BACK: Record<string, string> = { fr: "Retour", en: "Back", el: "Πίσω", nl: "Terug", es: "Volver", de: "Zurück", it: "Indietro", pt: "Voltar" };
 const TITLE: Record<string, string> = {
   fr: "Politique de confidentialité",
   en: "Privacy policy",
   el: "Πολιτική απορρήτου",
   nl: "Privacybeleid",
+  es: "Política de privacidad",
+  de: "Datenschutzerklärung",
+  it: "Informativa sulla privacy",
+  pt: "Política de privacidade",
 };
 
 function FR() {
@@ -482,6 +486,414 @@ function EL() {
   );
 }
 
+function ES() {
+  return (
+    <>
+      <p className="border-l-2 border-foreground pl-4 text-sm text-text-soft">Traducción proporcionada a título informativo: en caso de diferencia, prevalece la versión francesa.</p>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Responsable del tratamiento</h2>
+        <p className="mt-2 text-text-soft">
+          El editor del sitio (ver el aviso legal) es responsable del tratamiento de los datos descritos aquí.
+          <br />
+          Contacto:{" "}
+          <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Datos recogidos y para qué</h2>
+        <ul className="mt-2 flex flex-col gap-2 text-text-soft">
+          <li>
+            <strong className="text-foreground">Cuenta y perfil</strong> — correo, nombre, ciudad, disciplina(s), tipo de perfil, bio, idioma preferido: necesarios para crear tu cuenta y mostrarte contenido pertinente por ciudad y disciplina.
+          </li>
+          <li>
+            <strong className="text-foreground">Eventos guardados / &ldquo;voy&rdquo;</strong> — para mostrar tus eventos en &ldquo;Mis eventos&rdquo; y en el correo semanal.
+          </li>
+          <li>
+            <strong className="text-foreground">Contenido que publicas</strong> — eventos o tiendas propuestos, publicaciones, portafolio, mensajes en el grupo de la comunidad y sus respuestas: se muestran según la visibilidad que elijas (pública/privada para el portafolio y las publicaciones).
+          </li>
+          <li>
+            <strong className="text-foreground">Ubicación de eventos y tiendas</strong> — cuando se indica una dirección al proponer algo, se convierte en coordenadas mediante el servicio gratuito Nominatim/OpenStreetMap, solo para mostrarla en el mapa. Es la dirección del lugar, nunca tu ubicación personal: el sitio nunca geolocaliza a sus usuarios.
+          </li>
+          <li>
+            <strong className="text-foreground">Redes sociales (opcional)</strong> — si indicas tus usuarios de Instagram, TikTok o Twitter, se muestran en tu perfil público.
+          </li>
+          <li>
+            <strong className="text-foreground">Denuncias y bloqueos</strong> — si denuncias o bloqueas a otro usuario, esa información se conserva para la moderación.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Base legal</h2>
+        <p className="mt-2 text-text-soft">
+          El tratamiento se basa en la ejecución del servicio que utilizas al crear una cuenta (funcionamiento del sitio, matching, comunidad). El correo semanal se envía por defecto a las cuentas activas; puedes desactivarlo en cualquier momento en Ajustes.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Quién tiene acceso a estos datos</h2>
+        <ul className="mt-2 flex flex-col gap-2 text-text-soft">
+          <li>
+            <strong className="text-foreground">Supabase</strong> — aloja la base de datos, la autenticación y los archivos (imágenes).
+          </li>
+          <li>
+            <strong className="text-foreground">Resend</strong> — envía el correo semanal (recibe tu dirección de correo y su contenido).
+          </li>
+          <li>
+            <strong className="text-foreground">Vercel</strong> — aloja el sitio (ver el aviso legal).
+          </li>
+          <li>
+            <strong className="text-foreground">Nominatim / OpenStreetMap</strong> — convierte en coordenadas las direcciones de eventos y tiendas (solo recibe la dirección indicada, ningún dato personal).
+          </li>
+        </ul>
+        <p className="mt-2 text-text-soft">Estos datos nunca se venden ni se usan con fines publicitarios.</p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Plazo de conservación</h2>
+        <p className="mt-2 text-text-soft">
+          Tus datos se conservan mientras exista tu cuenta. Si eliminas tu cuenta, tu perfil y todo tu contenido privado (publicaciones, portafolio, biblioteca, mensajes, etiquetas, seguimientos) se borran definitivamente. Los eventos que hayas publicado siguen visibles (ya se han compartido con la comunidad), pero dejan de estar vinculados a tu cuenta.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Tus derechos</h2>
+        <p className="mt-2 text-text-soft">
+          Según el RGPD, tienes derecho de acceso, rectificación, supresión y portabilidad de tus datos.
+        </p>
+        <ul className="mt-2 flex flex-col gap-1 text-text-soft">
+          <li>
+            <strong className="text-foreground">Rectificación</strong> — modifica tu perfil directamente en Ajustes.
+          </li>
+          <li>
+            <strong className="text-foreground">Portabilidad</strong> — descarga una copia de tus datos en formato JSON desde Ajustes → Descargar mis datos.
+          </li>
+          <li>
+            <strong className="text-foreground">Supresión</strong> — elimina tu cuenta definitivamente desde Ajustes → Eliminar mi cuenta.
+          </li>
+          <li>
+            <strong className="text-foreground">Otra solicitud</strong> — escribe a{" "}
+            <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+            .
+          </li>
+        </ul>
+      </section>
+    </>
+  );
+}
+
+function DE() {
+  return (
+    <>
+      <p className="border-l-2 border-foreground pl-4 text-sm text-text-soft">Übersetzung zur Information: Bei Abweichungen ist die französische Fassung maßgeblich.</p>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Verantwortlicher</h2>
+        <p className="mt-2 text-text-soft">
+          Der Herausgeber der Website (siehe Impressum) ist für die Verarbeitung der hier beschriebenen Daten verantwortlich.
+          <br />
+          Kontakt:{" "}
+          <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Erhobene Daten und Zweck</h2>
+        <ul className="mt-2 flex flex-col gap-2 text-text-soft">
+          <li>
+            <strong className="text-foreground">Konto und Profil</strong> — E-Mail, Name, Stadt, Disziplin(en), Profiltyp, Bio, bevorzugte Sprache: nötig, um dein Konto zu erstellen und dir passende Inhalte nach Stadt und Disziplin zu zeigen.
+          </li>
+          <li>
+            <strong className="text-foreground">Gespeicherte Events / &ldquo;ich komme&rdquo;</strong> — um deine Events unter &ldquo;Meine Events&rdquo; und in der wöchentlichen E-Mail anzuzeigen.
+          </li>
+          <li>
+            <strong className="text-foreground">Von dir veröffentlichte Inhalte</strong> — vorgeschlagene Events oder Läden, Beiträge, Portfolio, Nachrichten in der Community-Gruppe und Antworten darauf: angezeigt gemäß der von dir gewählten Sichtbarkeit (öffentlich/privat für Portfolio und Beiträge).
+          </li>
+          <li>
+            <strong className="text-foreground">Standort von Events und Läden</strong> — wird beim Vorschlagen eine Adresse angegeben, wird sie über den kostenlosen Dienst Nominatim/OpenStreetMap in Koordinaten umgewandelt, nur für die Anzeige auf der Karte. Es ist die Adresse des Ortes, nie dein persönlicher Standort: Die Website ortet ihre Nutzer:innen nie.
+          </li>
+          <li>
+            <strong className="text-foreground">Social-Media-Links (optional)</strong> — wenn du deine Instagram-, TikTok- oder Twitter-Namen angibst, werden sie in deinem öffentlichen Profil angezeigt.
+          </li>
+          <li>
+            <strong className="text-foreground">Meldungen und Blockierungen</strong> — wenn du andere Nutzer:innen meldest oder blockierst, wird diese Information für die Moderation gespeichert.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Rechtsgrundlage</h2>
+        <p className="mt-2 text-text-soft">
+          Die Verarbeitung beruht auf der Erbringung des Dienstes, den du mit der Kontoerstellung nutzt (Betrieb der Website, Matching, Community). Die wöchentliche E-Mail wird standardmäßig an aktive Konten gesendet; du kannst sie jederzeit in den Einstellungen abbestellen.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Wer Zugang zu diesen Daten hat</h2>
+        <ul className="mt-2 flex flex-col gap-2 text-text-soft">
+          <li>
+            <strong className="text-foreground">Supabase</strong> — hostet Datenbank, Authentifizierung und Dateien (Bilder).
+          </li>
+          <li>
+            <strong className="text-foreground">Resend</strong> — versendet die wöchentliche E-Mail (erhält deine E-Mail-Adresse und den Inhalt).
+          </li>
+          <li>
+            <strong className="text-foreground">Vercel</strong> — hostet die Website (siehe Impressum).
+          </li>
+          <li>
+            <strong className="text-foreground">Nominatim / OpenStreetMap</strong> — wandelt die Adressen von Events und Läden in Koordinaten um (erhält nur die eingegebene Adresse, keine personenbezogenen Daten).
+          </li>
+        </ul>
+        <p className="mt-2 text-text-soft">Diese Daten werden nie verkauft oder für Werbung genutzt.</p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Speicherdauer</h2>
+        <p className="mt-2 text-text-soft">
+          Deine Daten werden gespeichert, solange dein Konto besteht. Wenn du dein Konto löschst, werden dein Profil und alle deine privaten Inhalte (Beiträge, Portfolio, Bibliothek, Nachrichten, Tags, Follows) endgültig gelöscht. Von dir veröffentlichte Events bleiben sichtbar (sie wurden bereits mit der Community geteilt), sind aber nicht mehr mit deinem Konto verknüpft.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Deine Rechte</h2>
+        <p className="mt-2 text-text-soft">
+          Nach der DSGVO hast du das Recht auf Auskunft, Berichtigung, Löschung und Datenübertragbarkeit.
+        </p>
+        <ul className="mt-2 flex flex-col gap-1 text-text-soft">
+          <li>
+            <strong className="text-foreground">Berichtigung</strong> — ändere dein Profil direkt in den Einstellungen.
+          </li>
+          <li>
+            <strong className="text-foreground">Datenübertragbarkeit</strong> — lade eine Kopie deiner Daten im JSON-Format unter Einstellungen → Meine Daten herunterladen herunter.
+          </li>
+          <li>
+            <strong className="text-foreground">Löschung</strong> — lösche dein Konto endgültig unter Einstellungen → Mein Konto löschen.
+          </li>
+          <li>
+            <strong className="text-foreground">Andere Anfrage</strong> — schreib an{" "}
+            <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+            .
+          </li>
+        </ul>
+      </section>
+    </>
+  );
+}
+
+function IT() {
+  return (
+    <>
+      <p className="border-l-2 border-foreground pl-4 text-sm text-text-soft">Traduzione fornita a titolo informativo: in caso di differenze, fa fede la versione francese.</p>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Titolare del trattamento</h2>
+        <p className="mt-2 text-text-soft">
+          L&rsquo;editore del sito (vedi le note legali) è responsabile del trattamento dei dati qui descritti.
+          <br />
+          Contatto:{" "}
+          <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Dati raccolti e perché</h2>
+        <ul className="mt-2 flex flex-col gap-2 text-text-soft">
+          <li>
+            <strong className="text-foreground">Account e profilo</strong> — email, nome, città, disciplina/e, tipo di profilo, bio, lingua preferita: necessari per creare il tuo account e mostrarti contenuti pertinenti per città e disciplina.
+          </li>
+          <li>
+            <strong className="text-foreground">Eventi salvati / &ldquo;ci vado&rdquo;</strong> — per mostrare i tuoi eventi in &ldquo;I miei eventi&rdquo; e nell&rsquo;email settimanale.
+          </li>
+          <li>
+            <strong className="text-foreground">Contenuti che pubblichi</strong> — eventi o negozi proposti, post, portfolio, messaggi nel gruppo della community e relative risposte: mostrati secondo la visibilità che scegli (pubblico/privato per portfolio e post).
+          </li>
+          <li>
+            <strong className="text-foreground">Posizione di eventi e negozi</strong> — quando un indirizzo viene indicato nella proposta, è convertito in coordinate tramite il servizio gratuito Nominatim/OpenStreetMap, solo per mostrarlo sulla mappa. È l&rsquo;indirizzo del luogo, mai la tua posizione personale: il sito non geolocalizza mai i suoi utenti.
+          </li>
+          <li>
+            <strong className="text-foreground">Link social (facoltativi)</strong> — se indichi i tuoi nomi utente di Instagram, TikTok o Twitter, sono mostrati sul tuo profilo pubblico.
+          </li>
+          <li>
+            <strong className="text-foreground">Segnalazioni e blocchi</strong> — se segnali o blocchi un altro utente, questa informazione è conservata per la moderazione.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Base giuridica</h2>
+        <p className="mt-2 text-text-soft">
+          Il trattamento si basa sull&rsquo;esecuzione del servizio che utilizzi creando un account (funzionamento del sito, matching, community). L&rsquo;email settimanale è inviata per impostazione predefinita agli account attivi; puoi disattivarla in qualsiasi momento dalle Impostazioni.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Chi ha accesso a questi dati</h2>
+        <ul className="mt-2 flex flex-col gap-2 text-text-soft">
+          <li>
+            <strong className="text-foreground">Supabase</strong> — ospita il database, l&rsquo;autenticazione e i file (immagini).
+          </li>
+          <li>
+            <strong className="text-foreground">Resend</strong> — invia l&rsquo;email settimanale (riceve il tuo indirizzo email e il contenuto).
+          </li>
+          <li>
+            <strong className="text-foreground">Vercel</strong> — ospita il sito (vedi le note legali).
+          </li>
+          <li>
+            <strong className="text-foreground">Nominatim / OpenStreetMap</strong> — converte in coordinate gli indirizzi di eventi e negozi (riceve solo l&rsquo;indirizzo inserito, nessun dato personale).
+          </li>
+        </ul>
+        <p className="mt-2 text-text-soft">Questi dati non vengono mai venduti né usati a fini pubblicitari.</p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Periodo di conservazione</h2>
+        <p className="mt-2 text-text-soft">
+          I tuoi dati sono conservati finché esiste il tuo account. Se elimini il tuo account, il tuo profilo e tutti i tuoi contenuti privati (post, portfolio, biblioteca, messaggi, tag, follow) vengono cancellati definitivamente. Gli eventi che hai pubblicato restano visibili (sono già stati condivisi con la community), ma non sono più collegati al tuo account.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">I tuoi diritti</h2>
+        <p className="mt-2 text-text-soft">
+          Ai sensi del GDPR, hai diritto di accesso, rettifica, cancellazione e portabilità dei tuoi dati.
+        </p>
+        <ul className="mt-2 flex flex-col gap-1 text-text-soft">
+          <li>
+            <strong className="text-foreground">Rettifica</strong> — modifica il tuo profilo direttamente dalle Impostazioni.
+          </li>
+          <li>
+            <strong className="text-foreground">Portabilità</strong> — scarica una copia dei tuoi dati in formato JSON da Impostazioni → Scarica i miei dati.
+          </li>
+          <li>
+            <strong className="text-foreground">Cancellazione</strong> — elimina definitivamente il tuo account da Impostazioni → Elimina il mio account.
+          </li>
+          <li>
+            <strong className="text-foreground">Altra richiesta</strong> — scrivi a{" "}
+            <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+            .
+          </li>
+        </ul>
+      </section>
+    </>
+  );
+}
+
+function PT() {
+  return (
+    <>
+      <p className="border-l-2 border-foreground pl-4 text-sm text-text-soft">Tradução fornecida a título informativo: em caso de divergência, prevalece a versão francesa.</p>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Responsável pelo tratamento</h2>
+        <p className="mt-2 text-text-soft">
+          O editor do site (ver o aviso legal) é responsável pelo tratamento dos dados aqui descritos.
+          <br />
+          Contacto:{" "}
+          <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Dados recolhidos e porquê</h2>
+        <ul className="mt-2 flex flex-col gap-2 text-text-soft">
+          <li>
+            <strong className="text-foreground">Conta e perfil</strong> — email, nome, cidade, disciplina(s), tipo de perfil, bio, idioma preferido: necessários para criar a tua conta e mostrar-te conteúdos relevantes por cidade e disciplina.
+          </li>
+          <li>
+            <strong className="text-foreground">Eventos guardados / &ldquo;vou&rdquo;</strong> — para mostrar os teus eventos em &ldquo;Os meus eventos&rdquo; e no email semanal.
+          </li>
+          <li>
+            <strong className="text-foreground">Conteúdos que publicas</strong> — eventos ou lojas propostos, publicações, portefólio, mensagens no grupo da comunidade e respetivas respostas: mostrados de acordo com a visibilidade que escolheres (público/privado para o portefólio e as publicações).
+          </li>
+          <li>
+            <strong className="text-foreground">Localização de eventos e lojas</strong> — quando é indicada uma morada numa proposta, é convertida em coordenadas através do serviço gratuito Nominatim/OpenStreetMap, apenas para a mostrar no mapa. É a morada do local, nunca a tua localização pessoal: o site nunca geolocaliza os seus utilizadores.
+          </li>
+          <li>
+            <strong className="text-foreground">Redes sociais (opcional)</strong> — se indicares os teus nomes de utilizador do Instagram, TikTok ou Twitter, são mostrados no teu perfil público.
+          </li>
+          <li>
+            <strong className="text-foreground">Denúncias e bloqueios</strong> — se denunciares ou bloqueares outro utilizador, essa informação é guardada para a moderação.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Fundamento jurídico</h2>
+        <p className="mt-2 text-text-soft">
+          O tratamento baseia-se na execução do serviço que utilizas ao criar uma conta (funcionamento do site, matching, comunidade). O email semanal é enviado por defeito às contas ativas; podes desativá-lo a qualquer momento nas Definições.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Quem tem acesso a estes dados</h2>
+        <ul className="mt-2 flex flex-col gap-2 text-text-soft">
+          <li>
+            <strong className="text-foreground">Supabase</strong> — aloja a base de dados, a autenticação e os ficheiros (imagens).
+          </li>
+          <li>
+            <strong className="text-foreground">Resend</strong> — envia o email semanal (recebe o teu endereço de email e o conteúdo).
+          </li>
+          <li>
+            <strong className="text-foreground">Vercel</strong> — aloja o site (ver o aviso legal).
+          </li>
+          <li>
+            <strong className="text-foreground">Nominatim / OpenStreetMap</strong> — converte em coordenadas as moradas de eventos e lojas (recebe apenas a morada indicada, nenhum dado pessoal).
+          </li>
+        </ul>
+        <p className="mt-2 text-text-soft">Estes dados nunca são vendidos nem usados para publicidade.</p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Prazo de conservação</h2>
+        <p className="mt-2 text-text-soft">
+          Os teus dados são guardados enquanto a tua conta existir. Se eliminares a tua conta, o teu perfil e todos os teus conteúdos privados (publicações, portefólio, biblioteca, mensagens, etiquetas, seguimentos) são apagados definitivamente. Os eventos que publicaste continuam visíveis (já foram partilhados com a comunidade), mas deixam de estar associados à tua conta.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Os teus direitos</h2>
+        <p className="mt-2 text-text-soft">
+          Ao abrigo do RGPD, tens direito de acesso, retificação, apagamento e portabilidade dos teus dados.
+        </p>
+        <ul className="mt-2 flex flex-col gap-1 text-text-soft">
+          <li>
+            <strong className="text-foreground">Retificação</strong> — altera o teu perfil diretamente nas Definições.
+          </li>
+          <li>
+            <strong className="text-foreground">Portabilidade</strong> — descarrega uma cópia dos teus dados em formato JSON em Definições → Descarregar os meus dados.
+          </li>
+          <li>
+            <strong className="text-foreground">Apagamento</strong> — elimina a tua conta definitivamente em Definições → Eliminar a minha conta.
+          </li>
+          <li>
+            <strong className="text-foreground">Outro pedido</strong> — escreve para{" "}
+            <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+            .
+          </li>
+        </ul>
+      </section>
+    </>
+  );
+}
+
 export function ConfidentialiteContent() {
   const { locale } = useLocale();
 
@@ -494,6 +906,10 @@ export function ConfidentialiteContent() {
         {locale === "en" && <EN />}
         {locale === "el" && <EL />}
         {locale === "nl" && <NL />}
+        {locale === "es" && <ES />}
+        {locale === "de" && <DE />}
+        {locale === "it" && <IT />}
+        {locale === "pt" && <PT />}
       </div>
     </div>
   );

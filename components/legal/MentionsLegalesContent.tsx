@@ -3,12 +3,16 @@
 import { BackLink, PageHeader } from "@/components/PageHeader";
 import { useLocale } from "@/lib/i18n/context";
 
-const BACK: Record<string, string> = { fr: "Retour", en: "Back", el: "Πίσω", nl: "Terug" };
+const BACK: Record<string, string> = { fr: "Retour", en: "Back", el: "Πίσω", nl: "Terug", es: "Volver", de: "Zurück", it: "Indietro", pt: "Voltar" };
 const TITLE: Record<string, string> = {
   fr: "Mentions légales",
   en: "Legal notice",
   el: "Νομική σημείωση",
   nl: "Colofon",
+  es: "Aviso legal",
+  de: "Impressum",
+  it: "Note legali",
+  pt: "Aviso legal",
 };
 
 function FR() {
@@ -318,6 +322,294 @@ function EL() {
   );
 }
 
+function ES() {
+  return (
+    <>
+      <p className="border-l-2 border-foreground pl-4 text-sm text-text-soft">Traducción proporcionada a título informativo: en caso de diferencia, prevalece la versión francesa.</p>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Editor del sitio</h2>
+        <p className="mt-2 text-text-soft">
+          El sitio Kamissa lo publica, a título no profesional, personal y voluntario, un particular identificado con el seudónimo <strong className="text-foreground">Doxino</strong>.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Conforme al artículo 6-III-2° de la ley francesa n.º 2004-575 del 21 de junio de 2004 (LCEN), el editor de un sitio no profesional puede permanecer anónimo ante el público, siempre que haya facilitado sus datos de identificación a su proveedor de alojamiento. Estos datos pueden comunicarse a cualquier autoridad judicial que los solicite.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Contacto del editor:{" "}
+          <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Datos</h2>
+        <p className="mt-2 text-text-soft">
+          Una parte de los eventos de París procede del conjunto de datos <a href="https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">“Que faire à Paris”</a> del Ayuntamiento de París, bajo licencia Open Database License (ODbL). Una parte de las tiendas de París procede de la <a href="https://opendata.apur.org/datasets/Apur::bdcom-2023" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">base de comercios de París (BDCOM 2023)</a> del Atelier parisien d&rsquo;urbanisme (Apur), bajo licencia ODbL; sus direcciones se completan con la <a href="https://adresse.data.gouv.fr" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">Base adresse nationale</a> francesa (Licence Ouverte 2.0).
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Alojamiento</h2>
+        <p className="mt-2 text-text-soft">
+          El sitio está alojado por:
+          <br />
+          Vercel Inc.
+          <br />
+          440 N Barranca Ave #4133
+          <br />
+          Covina, CA 91723 — Estados Unidos
+          <br />
+          <a href="https://vercel.com" target="_blank" rel="noreferrer" className="underline hover:text-foreground">
+            vercel.com
+          </a>
+        </p>
+        <p className="mt-2 text-text-soft">
+          La base de datos, la autenticación y el almacenamiento de archivos los gestiona Supabase. Consulta la política de privacidad para conocer los subencargados y los datos tratados.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Propiedad intelectual</h2>
+        <p className="mt-2 text-text-soft">
+          La estructura, el diseño y los textos originales del sitio son propiedad del editor, salvo indicación contraria. El contenido publicado por los usuarios (eventos, tiendas, publicaciones, portafolio, mensajes) sigue siendo propiedad de sus autores, que son plenamente responsables de él: consulta las condiciones de uso.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Responsabilidad</h2>
+        <p className="mt-2 text-text-soft">
+          El editor procura que la información publicada en el sitio sea exacta, sin poder garantizarlo. El sitio se basa en parte en contenido enviado por sus usuarios (eventos, anuncios, tiendas, mensajes); este contenido se modera, pero no puede verificarse de forma exhaustiva antes de su publicación. Consulta las condiciones de uso para saber cómo funcionan la moderación y las denuncias.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Derecho aplicable</h2>
+        <p className="mt-2 text-text-soft">
+          Este aviso legal se rige por el derecho francés.
+        </p>
+      </section>
+    </>
+  );
+}
+
+function DE() {
+  return (
+    <>
+      <p className="border-l-2 border-foreground pl-4 text-sm text-text-soft">Übersetzung zur Information: Bei Abweichungen ist die französische Fassung maßgeblich.</p>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Herausgeber der Website</h2>
+        <p className="mt-2 text-text-soft">
+          Die Website Kamissa wird nicht gewerblich, privat und ehrenamtlich von einer Privatperson herausgegeben, die unter dem Pseudonym <strong className="text-foreground">Doxino</strong> auftritt.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Nach Artikel 6-III-2° des französischen Gesetzes Nr. 2004-575 vom 21. Juni 2004 (LCEN) darf der Herausgeber einer nicht gewerblichen Website gegenüber der Öffentlichkeit anonym bleiben, sofern er seine Identifikationsdaten seinem Hoster mitgeteilt hat. Diese Daten können jeder Justizbehörde übermittelt werden, die sie anfordert.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Kontakt zum Herausgeber:{" "}
+          <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Daten</h2>
+        <p className="mt-2 text-text-soft">
+          Ein Teil der Pariser Events stammt aus dem Datensatz <a href="https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">„Que faire à Paris“</a> der Stadt Paris, unter der Open Database License (ODbL). Ein Teil der Pariser Läden stammt aus der <a href="https://opendata.apur.org/datasets/Apur::bdcom-2023" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">Pariser Geschäftsdatenbank (BDCOM 2023)</a> des Atelier parisien d&rsquo;urbanisme (Apur), unter der ODbL; ihre Adressen werden mit der französischen <a href="https://adresse.data.gouv.fr" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">Base adresse nationale</a> (Licence Ouverte 2.0) ergänzt.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Hosting</h2>
+        <p className="mt-2 text-text-soft">
+          Die Website wird gehostet von:
+          <br />
+          Vercel Inc.
+          <br />
+          440 N Barranca Ave #4133
+          <br />
+          Covina, CA 91723 — Vereinigte Staaten
+          <br />
+          <a href="https://vercel.com" target="_blank" rel="noreferrer" className="underline hover:text-foreground">
+            vercel.com
+          </a>
+        </p>
+        <p className="mt-2 text-text-soft">
+          Datenbank, Authentifizierung und Dateispeicher werden von Supabase verwaltet. Einzelheiten zu Unterauftragsverarbeitern und verarbeiteten Daten findest du in der Datenschutzerklärung.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Geistiges Eigentum</h2>
+        <p className="mt-2 text-text-soft">
+          Aufbau, Gestaltung und Originaltexte der Website sind Eigentum des Herausgebers, sofern nicht anders angegeben. Von Nutzer:innen veröffentlichte Inhalte (Events, Läden, Beiträge, Portfolio, Nachrichten) bleiben Eigentum ihrer jeweiligen Urheber:innen, die dafür voll verantwortlich sind; siehe die Nutzungsbedingungen.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Haftung</h2>
+        <p className="mt-2 text-text-soft">
+          Der Herausgeber bemüht sich um die Richtigkeit der auf der Website veröffentlichten Informationen, ohne dafür garantieren zu können. Die Website beruht teilweise auf Inhalten, die ihre Nutzer:innen einreichen (Events, Anzeigen, Läden, Nachrichten); diese Inhalte werden moderiert, können vor der Veröffentlichung aber nicht lückenlos geprüft werden. Wie Moderation und Meldungen funktionieren, steht in den Nutzungsbedingungen.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Anwendbares Recht</h2>
+        <p className="mt-2 text-text-soft">
+          Für dieses Impressum gilt französisches Recht.
+        </p>
+      </section>
+    </>
+  );
+}
+
+function IT() {
+  return (
+    <>
+      <p className="border-l-2 border-foreground pl-4 text-sm text-text-soft">Traduzione fornita a titolo informativo: in caso di differenze, fa fede la versione francese.</p>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Editore del sito</h2>
+        <p className="mt-2 text-text-soft">
+          Il sito Kamissa è pubblicato a titolo non professionale, personale e volontario da una persona fisica identificata con lo pseudonimo <strong className="text-foreground">Doxino</strong>.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Ai sensi dell&rsquo;articolo 6-III-2° della legge francese n. 2004-575 del 21 giugno 2004 (LCEN), l&rsquo;editore di un sito non professionale può restare anonimo verso il pubblico, purché abbia comunicato i propri dati identificativi al fornitore di hosting. Tali dati possono essere comunicati a qualsiasi autorità giudiziaria che ne faccia richiesta.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Contatto dell&rsquo;editore:{" "}
+          <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Dati</h2>
+        <p className="mt-2 text-text-soft">
+          Una parte degli eventi di Parigi proviene dal dataset <a href="https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">“Que faire à Paris”</a> del Comune di Parigi, con licenza Open Database License (ODbL). Una parte dei negozi di Parigi proviene dalla <a href="https://opendata.apur.org/datasets/Apur::bdcom-2023" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">banca dati dei negozi di Parigi (BDCOM 2023)</a> dell&rsquo;Atelier parisien d&rsquo;urbanisme (Apur), con licenza ODbL; i loro indirizzi sono completati con la <a href="https://adresse.data.gouv.fr" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">Base adresse nationale</a> francese (Licence Ouverte 2.0).
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Hosting</h2>
+        <p className="mt-2 text-text-soft">
+          Il sito è ospitato da:
+          <br />
+          Vercel Inc.
+          <br />
+          440 N Barranca Ave #4133
+          <br />
+          Covina, CA 91723 — Stati Uniti
+          <br />
+          <a href="https://vercel.com" target="_blank" rel="noreferrer" className="underline hover:text-foreground">
+            vercel.com
+          </a>
+        </p>
+        <p className="mt-2 text-text-soft">
+          Il database, l&rsquo;autenticazione e l&rsquo;archiviazione dei file sono gestiti da Supabase. Consulta l&rsquo;informativa sulla privacy per i responsabili del trattamento e i dati trattati.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Proprietà intellettuale</h2>
+        <p className="mt-2 text-text-soft">
+          La struttura, la grafica e i testi originali del sito sono di proprietà dell&rsquo;editore, salvo diversa indicazione. I contenuti pubblicati dagli utenti (eventi, negozi, post, portfolio, messaggi) restano di proprietà dei rispettivi autori, che ne sono pienamente responsabili: vedi le condizioni d&rsquo;uso.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Responsabilità</h2>
+        <p className="mt-2 text-text-soft">
+          L&rsquo;editore si impegna a garantire l&rsquo;esattezza delle informazioni pubblicate sul sito, senza poterla assicurare. Il sito si basa in parte su contenuti inviati dagli utenti (eventi, annunci, negozi, messaggi); questi contenuti sono moderati, ma non possono essere verificati in modo completo prima della pubblicazione. Consulta le condizioni d&rsquo;uso per il funzionamento di moderazione e segnalazioni.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Legge applicabile</h2>
+        <p className="mt-2 text-text-soft">
+          Le presenti note legali sono regolate dal diritto francese.
+        </p>
+      </section>
+    </>
+  );
+}
+
+function PT() {
+  return (
+    <>
+      <p className="border-l-2 border-foreground pl-4 text-sm text-text-soft">Tradução fornecida a título informativo: em caso de divergência, prevalece a versão francesa.</p>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Editor do site</h2>
+        <p className="mt-2 text-text-soft">
+          O site Kamissa é publicado, a título não profissional, pessoal e voluntário, por um particular identificado pelo pseudónimo <strong className="text-foreground">Doxino</strong>.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Nos termos do artigo 6-III-2.º da lei francesa n.º 2004-575 de 21 de junho de 2004 (LCEN), o editor de um site não profissional pode manter-se anónimo perante o público, desde que tenha comunicado os seus dados de identificação ao fornecedor de alojamento. Esses dados podem ser comunicados a qualquer autoridade judicial que os solicite.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Contacto do editor:{" "}
+          <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Dados</h2>
+        <p className="mt-2 text-text-soft">
+          Uma parte dos eventos de Paris provém do conjunto de dados <a href="https://opendata.paris.fr/explore/dataset/que-faire-a-paris-/" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">“Que faire à Paris”</a> da Câmara de Paris, sob licença Open Database License (ODbL). Uma parte das lojas de Paris provém da <a href="https://opendata.apur.org/datasets/Apur::bdcom-2023" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">base de dados do comércio de Paris (BDCOM 2023)</a> do Atelier parisien d&rsquo;urbanisme (Apur), sob licença ODbL; as moradas são completadas com a <a href="https://adresse.data.gouv.fr" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">Base adresse nationale</a> francesa (Licence Ouverte 2.0).
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Alojamento</h2>
+        <p className="mt-2 text-text-soft">
+          O site é alojado por:
+          <br />
+          Vercel Inc.
+          <br />
+          440 N Barranca Ave #4133
+          <br />
+          Covina, CA 91723 — Estados Unidos
+          <br />
+          <a href="https://vercel.com" target="_blank" rel="noreferrer" className="underline hover:text-foreground">
+            vercel.com
+          </a>
+        </p>
+        <p className="mt-2 text-text-soft">
+          A base de dados, a autenticação e o armazenamento de ficheiros são geridos pela Supabase. Consulta a política de privacidade para saber quais são os subcontratantes e os dados tratados.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Propriedade intelectual</h2>
+        <p className="mt-2 text-text-soft">
+          A estrutura, o design e os textos originais do site são propriedade do editor, salvo indicação em contrário. Os conteúdos publicados pelos utilizadores (eventos, lojas, publicações, portefólio, mensagens) continuam a ser propriedade dos respetivos autores, que são inteiramente responsáveis por eles: consulta os termos de utilização.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Responsabilidade</h2>
+        <p className="mt-2 text-text-soft">
+          O editor procura garantir a exatidão das informações publicadas no site, sem o poder assegurar. O site baseia-se em parte em conteúdos enviados pelos utilizadores (eventos, anúncios, lojas, mensagens); estes conteúdos são moderados, mas não podem ser verificados de forma exaustiva antes da publicação. Consulta os termos de utilização para saber como funcionam a moderação e as denúncias.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Lei aplicável</h2>
+        <p className="mt-2 text-text-soft">
+          Este aviso legal rege-se pela lei francesa.
+        </p>
+      </section>
+    </>
+  );
+}
+
 export function MentionsLegalesContent() {
   const { locale } = useLocale();
 
@@ -330,6 +622,10 @@ export function MentionsLegalesContent() {
         {locale === "en" && <EN />}
         {locale === "el" && <EL />}
         {locale === "nl" && <NL />}
+        {locale === "es" && <ES />}
+        {locale === "de" && <DE />}
+        {locale === "it" && <IT />}
+        {locale === "pt" && <PT />}
       </div>
     </div>
   );

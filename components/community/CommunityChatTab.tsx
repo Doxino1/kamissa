@@ -25,7 +25,7 @@ interface ReplyTarget {
   nom: string;
 }
 
-const BCP47_TAGS: Record<string, string> = { fr: "fr-FR", en: "en-US", el: "el-GR", nl: "nl-NL" };
+const BCP47_TAGS: Record<string, string> = { fr: "fr-FR", en: "en-US", el: "el-GR", nl: "nl-NL", es: "es-ES", de: "de-DE", it: "it-IT", pt: "pt-PT" };
 
 const ACTION = "min-h-8 text-xs font-semibold uppercase tracking-[0.1em]";
 

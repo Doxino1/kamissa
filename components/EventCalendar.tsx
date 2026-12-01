@@ -8,7 +8,7 @@ import { VILLE_TIMEZONES } from "@/lib/timezone";
 import { useLocale } from "@/lib/i18n/context";
 import { ArtEvent, Ville } from "@/lib/types";
 
-const BCP47_TAGS: Record<string, string> = { fr: "fr-FR", en: "en-US", el: "el-GR", nl: "nl-NL" };
+const BCP47_TAGS: Record<string, string> = { fr: "fr-FR", en: "en-US", el: "el-GR", nl: "nl-NL", es: "es-ES", de: "de-DE", it: "it-IT", pt: "pt-PT" };
 
 const NAV_BUTTON =
   "flex h-12 min-w-12 items-center justify-center rounded-full border border-foreground bg-transparent transition hover:bg-surface-hover";

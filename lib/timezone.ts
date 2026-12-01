@@ -71,6 +71,10 @@ const BCP47_TAGS: Record<string, string> = {
   en: "en-US",
   el: "el-GR",
   nl: "nl-NL",
+  es: "es-ES",
+  de: "de-DE",
+  it: "it-IT",
+  pt: "pt-PT",
 };
 
 export function formatInVille(

@@ -3,12 +3,16 @@
 import { BackLink, PageHeader } from "@/components/PageHeader";
 import { useLocale } from "@/lib/i18n/context";
 
-const BACK: Record<string, string> = { fr: "Retour", en: "Back", el: "Πίσω", nl: "Terug" };
+const BACK: Record<string, string> = { fr: "Retour", en: "Back", el: "Πίσω", nl: "Terug", es: "Volver", de: "Zurück", it: "Indietro", pt: "Voltar" };
 const TITLE: Record<string, string> = {
   fr: "Conditions générales d'utilisation",
   en: "Terms of use",
   el: "Όροι χρήσης",
   nl: "Gebruiksvoorwaarden",
+  es: "Condiciones de uso",
+  de: "Nutzungsbedingungen",
+  it: "Condizioni d'uso",
+  pt: "Termos de utilização",
 };
 
 function FR() {
@@ -371,6 +375,334 @@ function EL() {
   );
 }
 
+function ES() {
+  return (
+    <>
+      <p className="border-l-2 border-foreground pl-4 text-sm text-text-soft">Traducción proporcionada a título informativo: en caso de diferencia, prevalece la versión francesa.</p>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Objeto</h2>
+        <p className="mt-2 text-text-soft">
+          Kamissa es un servicio gratuito que centraliza el descubrimiento de eventos artísticos, pone en contacto a artistas y alberga una comunidad local, en París y Atenas. Usar el sitio implica aceptar plenamente estas condiciones.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Cuenta</h2>
+        <p className="mt-2 text-text-soft">
+          Crear una cuenta es gratis y requiere una dirección de correo válida. Eres responsable de mantener la confidencialidad de tus datos de acceso y de la actividad realizada desde tu cuenta.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Contenido publicado por los usuarios</h2>
+        <p className="mt-2 text-text-soft">
+          Eres el único responsable del contenido que publicas (eventos, tiendas, publicaciones, portafolio, mensajes, comentarios). Este contenido debe ser pertinente para la comunidad (arte, eventos, material, intercambios entre artistas) y respetar la ley y los derechos de los demás.
+        </p>
+        <p className="mt-2 text-text-soft">Están prohibidos en particular:</p>
+        <ul className="mt-2 list-disc pl-5 text-text-soft">
+          <li>el spam, la publicidad no solicitada y el contenido ajeno al tema;</li>
+          <li>el acoso, los comentarios discriminatorios o la suplantación de identidad;</li>
+          <li>el contenido ilegal o que vulnere los derechos de terceros.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Información procedente de fuentes públicas</h2>
+        <p className="mt-2 text-text-soft">
+          Kamissa reúne una parte de los eventos, tiendas y días de entrada gratuita a partir de fuentes públicas (sitios web de lugares y organizadores, agendas culturales, datos abiertos), cuyo enlace figura en cada ficha. Esta información es orientativa: fechas, horarios, precios y condiciones de acceso pueden cambiar, así que compruébalos con el organizador antes de ir.
+        </p>
+        <p className="mt-2 text-text-soft">
+          ¿Organizas un evento o gestionas un lugar que aparece en Kamissa y quieres una corrección o una retirada? Escribe a <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a> y lo trataremos rápidamente.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Moderación</h2>
+        <p className="mt-2 text-text-soft">
+          Los eventos y tiendas propuestos pasan por una validación antes de publicarse (automática para los colaboradores de confianza, manual en los demás casos). Cualquier contenido, incluidas las publicaciones y los mensajes, puede ser denunciado por la comunidad y retirado por un moderador si no respeta estas condiciones.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Anuncios y transacciones entre usuarios</h2>
+        <p className="mt-2 text-text-soft">
+          El tipo &ldquo;Anuncio&rdquo; (obra, material o un hueco en un taller para compartir) permite que los usuarios se pongan en contacto, pero el sitio nunca participa en la transacción: la plataforma no gestiona, facilita ni garantiza ningún pago. Cualquier intercambio (venta, regalo, taller compartido) se hace directamente entre las personas implicadas, bajo su exclusiva responsabilidad.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Suspensión y eliminación de la cuenta</h2>
+        <p className="mt-2 text-text-soft">
+          En caso de incumplimiento claro de estas condiciones, una cuenta puede suspenderse o eliminarse. Puedes eliminar tu cuenta en cualquier momento desde Ajustes.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Propiedad de Kamissa</h2>
+        <p className="mt-2 text-text-soft">
+          El nombre y la marca Kamissa, el logotipo, el diseño de la app, sus textos y su código fuente pertenecen al editor de Kamissa y están protegidos por el derecho de autor y el derecho de marcas. Queda prohibida cualquier reproducción, copia o reutilización, total o parcial, sin autorización por escrito. El contenido publicado por los usuarios sigue siendo de su propiedad, en las condiciones descritas más arriba.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Evolución del servicio</h2>
+        <p className="mt-2 text-text-soft">
+          El sitio es un proyecto personal en evolución; sus funciones pueden cambiar. Estas condiciones pueden actualizarse: la versión vigente es siempre la publicada en esta página.
+        </p>
+      </section>
+    </>
+  );
+}
+
+function DE() {
+  return (
+    <>
+      <p className="border-l-2 border-foreground pl-4 text-sm text-text-soft">Übersetzung zur Information: Bei Abweichungen ist die französische Fassung maßgeblich.</p>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Gegenstand</h2>
+        <p className="mt-2 text-text-soft">
+          Kamissa ist ein kostenloser Dienst, der das Entdecken von Kunstevents bündelt, Künstler:innen miteinander vernetzt und eine lokale Community in Paris und Athen beherbergt. Wer die Website nutzt, akzeptiert diese Bedingungen vollständig.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Konto</h2>
+        <p className="mt-2 text-text-soft">
+          Ein Konto ist kostenlos und erfordert eine gültige E-Mail-Adresse. Du bist dafür verantwortlich, deine Zugangsdaten vertraulich zu halten, und für die Aktivitäten über dein Konto.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Von Nutzer:innen veröffentlichte Inhalte</h2>
+        <p className="mt-2 text-text-soft">
+          Du bist allein verantwortlich für die Inhalte, die du veröffentlichst (Events, Läden, Beiträge, Portfolio, Nachrichten, Kommentare). Diese Inhalte müssen für die Community relevant sein (Kunst, Events, Material, Austausch unter Künstler:innen) und Gesetz und Rechte anderer respektieren.
+        </p>
+        <p className="mt-2 text-text-soft">Verboten sind insbesondere:</p>
+        <ul className="mt-2 list-disc pl-5 text-text-soft">
+          <li>Spam, unerwünschte Werbung und themenfremde Inhalte;</li>
+          <li>Belästigung, diskriminierende Äußerungen oder Identitätsbetrug;</li>
+          <li>rechtswidrige Inhalte oder Inhalte, die Rechte Dritter verletzen.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Informationen aus öffentlichen Quellen</h2>
+        <p className="mt-2 text-text-soft">
+          Ein Teil der Events, Läden und Tage mit freiem Eintritt wird von Kamissa aus öffentlichen Quellen zusammengetragen (Websites von Orten und Veranstaltern, Kulturkalender, offene Daten), die auf jeder Seite verlinkt sind. Diese Angaben dienen nur zur Orientierung: Daten, Öffnungszeiten, Preise und Zugangsbedingungen können sich ändern, prüfe sie also vor deinem Besuch beim Veranstalter.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Du veranstaltest ein Event oder betreibst einen Ort, der auf Kamissa erscheint, und möchtest eine Korrektur oder Entfernung? Schreib an <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a>, wir kümmern uns schnell darum.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Moderation</h2>
+        <p className="mt-2 text-text-soft">
+          Vorgeschlagene Events und Läden werden vor der Veröffentlichung geprüft (automatisch für vertrauenswürdige Beitragende, sonst von Hand). Jeder Inhalt, auch Beiträge und Nachrichten, kann von der Community gemeldet und von einer Moderatorin oder einem Moderator entfernt werden, wenn er gegen diese Bedingungen verstößt.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Anzeigen und Geschäfte zwischen Nutzer:innen</h2>
+        <p className="mt-2 text-text-soft">
+          Mit der Art &ldquo;Anzeige&rdquo; (Kunstwerk, Material oder ein Atelierplatz zum Teilen) können Nutzer:innen miteinander in Kontakt treten, die Website ist jedoch nie an der Abwicklung beteiligt: Die Plattform wickelt keine Zahlung ab, vermittelt sie nicht und garantiert sie nicht. Jeder Austausch (Verkauf, Schenkung, geteilter Atelierplatz) erfolgt direkt zwischen den Beteiligten und in deren alleiniger Verantwortung.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Sperrung und Löschung des Kontos</h2>
+        <p className="mt-2 text-text-soft">
+          Bei einem klaren Verstoß gegen diese Bedingungen kann ein Konto gesperrt oder gelöscht werden. Du kannst dein eigenes Konto jederzeit in den Einstellungen löschen.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Eigentum an Kamissa</h2>
+        <p className="mt-2 text-text-soft">
+          Name und Marke Kamissa, das Logo, die Gestaltung der App, ihre Texte und ihr Quellcode gehören dem Herausgeber von Kamissa und sind urheber- und markenrechtlich geschützt. Jede vollständige oder teilweise Vervielfältigung, Kopie oder Weiterverwendung ohne schriftliche Erlaubnis ist untersagt. Von Nutzer:innen veröffentlichte Inhalte bleiben deren Eigentum, unter den oben beschriebenen Bedingungen.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Weiterentwicklung des Dienstes</h2>
+        <p className="mt-2 text-text-soft">
+          Die Website ist ein persönliches Projekt, das sich weiterentwickelt; ihre Funktionen können sich ändern. Diese Bedingungen können aktualisiert werden: Es gilt stets die auf dieser Seite veröffentlichte Fassung.
+        </p>
+      </section>
+    </>
+  );
+}
+
+function IT() {
+  return (
+    <>
+      <p className="border-l-2 border-foreground pl-4 text-sm text-text-soft">Traduzione fornita a titolo informativo: in caso di differenze, fa fede la versione francese.</p>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Oggetto</h2>
+        <p className="mt-2 text-text-soft">
+          Kamissa è un servizio gratuito che riunisce la scoperta di eventi artistici, mette in contatto gli artisti e ospita una community locale, a Parigi e Atene. Usare il sito significa accettare integralmente queste condizioni.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Account</h2>
+        <p className="mt-2 text-text-soft">
+          Creare un account è gratuito e richiede un indirizzo email valido. Sei responsabile della riservatezza delle tue credenziali e dell&rsquo;attività svolta dal tuo account.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Contenuti pubblicati dagli utenti</h2>
+        <p className="mt-2 text-text-soft">
+          Sei l&rsquo;unico responsabile dei contenuti che pubblichi (eventi, negozi, post, portfolio, messaggi, commenti). Questi contenuti devono essere pertinenti per la community (arte, eventi, materiale, scambi tra artisti) e rispettare la legge e i diritti altrui.
+        </p>
+        <p className="mt-2 text-text-soft">Sono vietati in particolare:</p>
+        <ul className="mt-2 list-disc pl-5 text-text-soft">
+          <li>spam, pubblicità non richiesta e contenuti fuori tema;</li>
+          <li>molestie, commenti discriminatori o furto d&rsquo;identità;</li>
+          <li>contenuti illegali o che violano i diritti di terzi.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Informazioni tratte da fonti pubbliche</h2>
+        <p className="mt-2 text-text-soft">
+          Una parte degli eventi, dei negozi e dei giorni a ingresso gratuito è raccolta da Kamissa da fonti pubbliche (siti dei luoghi e degli organizzatori, agende culturali, open data), il cui link compare su ogni scheda. Queste informazioni sono indicative: date, orari, prezzi e condizioni di accesso possono cambiare, quindi verificale con l&rsquo;organizzatore prima di andare.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Organizzi un evento o gestisci un luogo presente su Kamissa e desideri una correzione o una rimozione? Scrivi a <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a> e ce ne occuperemo rapidamente.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Moderazione</h2>
+        <p className="mt-2 text-text-soft">
+          Gli eventi e i negozi proposti vengono verificati prima della pubblicazione (automaticamente per i collaboratori di fiducia, manualmente negli altri casi). Qualsiasi contenuto, compresi post e messaggi, può essere segnalato dalla community e rimosso da un moderatore se non rispetta queste condizioni.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Annunci e transazioni tra utenti</h2>
+        <p className="mt-2 text-text-soft">
+          Il tipo &ldquo;Annuncio&rdquo; (opera, materiale o un posto in uno studio da condividere) permette agli utenti di mettersi in contatto, ma il sito non partecipa mai alla transazione: nessun pagamento è gestito, agevolato o garantito dalla piattaforma. Qualsiasi scambio (vendita, dono, studio condiviso) avviene direttamente tra le persone coinvolte, sotto la loro esclusiva responsabilità.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Sospensione ed eliminazione dell&rsquo;account</h2>
+        <p className="mt-2 text-text-soft">
+          In caso di chiara violazione di queste condizioni, un account può essere sospeso o eliminato. Puoi eliminare il tuo account in qualsiasi momento dalle Impostazioni.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Proprietà di Kamissa</h2>
+        <p className="mt-2 text-text-soft">
+          Il nome e il marchio Kamissa, il logo, la grafica dell&rsquo;app, i suoi testi e il suo codice sorgente appartengono all&rsquo;editore di Kamissa e sono protetti dal diritto d&rsquo;autore e dal diritto dei marchi. È vietata qualsiasi riproduzione, copia o riutilizzo, totale o parziale, senza autorizzazione scritta. I contenuti pubblicati dagli utenti restano di loro proprietà, alle condizioni descritte sopra.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Evoluzione del servizio</h2>
+        <p className="mt-2 text-text-soft">
+          Il sito è un progetto personale in evoluzione; le sue funzioni possono cambiare. Queste condizioni possono essere aggiornate: la versione in vigore è sempre quella pubblicata in questa pagina.
+        </p>
+      </section>
+    </>
+  );
+}
+
+function PT() {
+  return (
+    <>
+      <p className="border-l-2 border-foreground pl-4 text-sm text-text-soft">Tradução fornecida a título informativo: em caso de divergência, prevalece a versão francesa.</p>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Objeto</h2>
+        <p className="mt-2 text-text-soft">
+          A Kamissa é um serviço gratuito que reúne a descoberta de eventos artísticos, põe artistas em contacto e acolhe uma comunidade local, em Paris e Atenas. Usar o site implica aceitar integralmente estes termos.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Conta</h2>
+        <p className="mt-2 text-text-soft">
+          Criar uma conta é gratuito e requer um endereço de email válido. És responsável por manter a confidencialidade dos teus dados de acesso e pela atividade realizada a partir da tua conta.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Conteúdos publicados pelos utilizadores</h2>
+        <p className="mt-2 text-text-soft">
+          És o único responsável pelos conteúdos que publicas (eventos, lojas, publicações, portefólio, mensagens, comentários). Estes conteúdos devem ser relevantes para a comunidade (arte, eventos, material, trocas entre artistas) e respeitar a lei e os direitos dos outros.
+        </p>
+        <p className="mt-2 text-text-soft">São proibidos em particular:</p>
+        <ul className="mt-2 list-disc pl-5 text-text-soft">
+          <li>spam, publicidade não solicitada e conteúdos fora do tema;</li>
+          <li>assédio, comentários discriminatórios ou usurpação de identidade;</li>
+          <li>conteúdos ilegais ou que violem os direitos de terceiros.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Informações retiradas de fontes públicas</h2>
+        <p className="mt-2 text-text-soft">
+          Uma parte dos eventos, lojas e dias de entrada gratuita é reunida pela Kamissa a partir de fontes públicas (sites dos locais e dos organizadores, agendas culturais, dados abertos), cuja ligação figura em cada ficha. Estas informações são indicativas: datas, horários, preços e condições de acesso podem mudar, por isso confirma-as junto do organizador antes de ires.
+        </p>
+        <p className="mt-2 text-text-soft">
+          Organizas um evento ou geres um local presente na Kamissa e queres uma correção ou remoção? Escreve para <a href="mailto:contact@kamissa.app" className="underline hover:text-foreground">
+            contact@kamissa.app
+          </a> e trataremos do assunto rapidamente.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Moderação</h2>
+        <p className="mt-2 text-text-soft">
+          Os eventos e lojas propostos passam por uma validação antes da publicação (automática para colaboradores de confiança, manual nos restantes casos). Qualquer conteúdo, incluindo publicações e mensagens, pode ser denunciado pela comunidade e removido por um moderador se não respeitar estes termos.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Anúncios e transações entre utilizadores</h2>
+        <p className="mt-2 text-text-soft">
+          O tipo &ldquo;Anúncio&rdquo; (obra, material ou um lugar num ateliê para partilhar) permite que os utilizadores entrem em contacto, mas o site nunca participa na transação: nenhum pagamento é tratado, facilitado ou garantido pela plataforma. Qualquer troca (venda, oferta, ateliê partilhado) faz-se diretamente entre as pessoas envolvidas, sob sua exclusiva responsabilidade.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Suspensão e eliminação da conta</h2>
+        <p className="mt-2 text-text-soft">
+          Em caso de violação clara destes termos, uma conta pode ser suspensa ou eliminada. Podes eliminar a tua conta a qualquer momento nas Definições.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Propriedade da Kamissa</h2>
+        <p className="mt-2 text-text-soft">
+          O nome e a marca Kamissa, o logótipo, o design da app, os seus textos e o seu código-fonte pertencem ao editor da Kamissa e estão protegidos pelo direito de autor e pelo direito de marcas. É proibida qualquer reprodução, cópia ou reutilização, total ou parcial, sem autorização escrita. Os conteúdos publicados pelos utilizadores continuam a ser sua propriedade, nas condições descritas acima.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="font-display text-[28px] leading-tight md:text-[32px]">Evolução do serviço</h2>
+        <p className="mt-2 text-text-soft">
+          O site é um projeto pessoal em evolução; as suas funcionalidades podem mudar. Estes termos podem ser atualizados: a versão em vigor é sempre a publicada nesta página.
+        </p>
+      </section>
+    </>
+  );
+}
+
 export function CguContent() {
   const { locale } = useLocale();
 
@@ -383,6 +715,10 @@ export function CguContent() {
         {locale === "en" && <EN />}
         {locale === "el" && <EL />}
         {locale === "nl" && <NL />}
+        {locale === "es" && <ES />}
+        {locale === "de" && <DE />}
+        {locale === "it" && <IT />}
+        {locale === "pt" && <PT />}
       </div>
     </div>
   );
