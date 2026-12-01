@@ -1,6 +1,20 @@
 import { createAdminClient } from "./supabase/admin";
+import { LOCALES, type Locale } from "./i18n/dictionary";
+import type { Traductions } from "./types";
 
-type DeeplTargetLang = "EN-GB" | "EL" | "NL";
+// Code DeepL de chaque langue de l'app (le français est la langue source).
+// Ajouter une langue à LOCALES oblige à la déclarer ici, et c'est tout.
+export const DEEPL_TARGETS: Record<Exclude<Locale, "fr">, string> = {
+  en: "EN-GB",
+  el: "EL",
+  nl: "NL",
+  es: "ES",
+  de: "DE",
+  it: "IT",
+  pt: "PT-PT",
+};
+
+type DeeplTargetLang = string;
 
 const URL_RE = /https?:\/\/[^\s<>"]+/g;
 
@@ -63,6 +77,23 @@ async function translateText(text: string, targetLang: DeeplTargetLang): Promise
   }
 }
 
+// Titre et description traduits dans toutes les langues de l'app sauf le
+// français. Une langue dont l'appel échoue est simplement absente.
+export async function translateEvent(titre: string, description: string | null): Promise<Traductions> {
+  const targets = LOCALES.filter((l): l is Exclude<Locale, "fr"> => l !== "fr");
+  const results = await Promise.all(
+    targets.map(async (locale) => {
+      const code = DEEPL_TARGETS[locale];
+      const [t, d] = await Promise.all([
+        translateText(titre, code),
+        description ? translateText(description, code) : Promise.resolve(null),
+      ]);
+      return [locale, { ...(t ? { titre: t } : {}), ...(d ? { description: d } : {}) }] as const;
+    })
+  );
+  return Object.fromEntries(results.filter(([, v]) => Object.keys(v).length > 0));
+}
+
 // Traduit une seule fois le titre/la description (partagés par toutes les
 // occurrences d'un même envoi récurrent) puis applique le résultat à tous les
 // ids fournis — évite de multiplier les appels DeepL pour un événement
@@ -83,27 +114,8 @@ export async function translateEventBatch(ids: string[]): Promise<void> {
 
     if (!event) return;
 
-    const description = event.description;
-    const [titreEn, titreEl, titreNl, descriptionEn, descriptionEl, descriptionNl] = await Promise.all([
-      translateText(event.titre, "EN-GB"),
-      translateText(event.titre, "EL"),
-      translateText(event.titre, "NL"),
-      description ? translateText(description, "EN-GB") : Promise.resolve(null),
-      description ? translateText(description, "EL") : Promise.resolve(null),
-      description ? translateText(description, "NL") : Promise.resolve(null),
-    ]);
-
-    await admin
-      .from("events")
-      .update({
-        titre_en: titreEn,
-        titre_el: titreEl,
-        description_en: descriptionEn,
-        description_el: descriptionEl,
-        titre_nl: titreNl,
-        description_nl: descriptionNl,
-      })
-      .in("id", ids);
+    const traductions = await translateEvent(event.titre, event.description);
+    await admin.from("events").update({ traductions }).in("id", ids);
   } catch (err) {
     console.error("translateEventBatch error:", err);
   }

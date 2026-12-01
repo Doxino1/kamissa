@@ -1,34 +1,25 @@
 import type { Locale } from "./i18n/dictionary";
+import type { Traductions } from "./types";
 
-interface LocalizableTitle {
+interface Localizable {
   titre: string;
-  titreEn?: string | null;
-  titreEl?: string | null;
-  titreNl?: string | null;
+  description?: string | null;
+  traductions?: Traductions | null;
 }
 
-interface LocalizableDescription {
-  description: string;
-  descriptionEn?: string | null;
-  descriptionEl?: string | null;
-  descriptionNl?: string | null;
+// Texte dans la langue demandée ; à défaut l'anglais (plus largement lu que le
+// français hors de France), puis le texte original en français. Un événement
+// jamais traduit (DEEPL_API_KEY absente, traduction en attente, échec) reste
+// donc toujours lisible, jamais vide.
+function pick(event: Localizable, locale: Locale, field: "titre" | "description"): string | undefined {
+  if (locale === "fr") return undefined;
+  return event.traductions?.[locale]?.[field] || event.traductions?.en?.[field] || undefined;
 }
 
-// Retombe toujours sur le texte original (français) si aucune traduction
-// n'est disponible pour la langue courante — un événement jamais traduit
-// (DEEPL_API_KEY absente, traduction en attente, échec d'appel) reste donc
-// toujours lisible, jamais vide. En néerlandais, sans traduction, on passe
-// d'abord par l'anglais, plus lisible à Amsterdam que le français.
-export function localizedTitle(event: LocalizableTitle, locale: Locale): string {
-  if (locale === "en" && event.titreEn) return event.titreEn;
-  if (locale === "el" && event.titreEl) return event.titreEl;
-  if (locale === "nl") return event.titreNl || event.titreEn || event.titre;
-  return event.titre;
+export function localizedTitle(event: Localizable, locale: Locale): string {
+  return pick(event, locale, "titre") ?? event.titre;
 }
 
-export function localizedDescription(event: LocalizableDescription, locale: Locale): string {
-  if (locale === "en" && event.descriptionEn) return event.descriptionEn;
-  if (locale === "el" && event.descriptionEl) return event.descriptionEl;
-  if (locale === "nl") return event.descriptionNl || event.descriptionEn || event.description;
-  return event.description;
+export function localizedDescription(event: Localizable & { description: string }, locale: Locale): string {
+  return pick(event, locale, "description") ?? event.description;
 }

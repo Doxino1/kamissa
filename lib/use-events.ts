@@ -23,7 +23,7 @@ export function useEvents(): UseEventsResult {
     supabase
       .from("events")
       .select(
-        "id, titre, description, type, sous_type, discipline, ville, date, date_fin, lieu, lat, lng, cout_type, cout_detail, titre_en, titre_el, titre_nl, description_en, description_el, description_nl"
+        "id, titre, description, type, sous_type, discipline, ville, date, date_fin, lieu, lat, lng, cout_type, cout_detail, traductions"
       )
       .eq("statut", "publie")
       .order("date", { ascending: true })

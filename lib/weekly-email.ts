@@ -38,12 +38,7 @@ interface EventRow {
   date: string;
   date_fin: string | null;
   lieu: string | null;
-  titre_en: string | null;
-  titre_el: string | null;
-  description_en: string | null;
-  description_el: string | null;
-  titre_nl: string | null;
-  description_nl: string | null;
+  traductions: import("./types.ts").Traductions | null;
 }
 
 function resolveLocale(langue: string | null): Locale {
@@ -72,7 +67,7 @@ function eventHtml(event: EventRow, locale: Locale, siteUrl: string | undefined)
         );
   const link = siteUrl ? `${siteUrl}/events/${event.id}` : null;
   const titreSafe = escapeHtml(
-    localizedTitle({ titre: event.titre, titreEn: event.titre_en, titreEl: event.titre_el, titreNl: event.titre_nl }, locale)
+    localizedTitle({ titre: event.titre, traductions: event.traductions }, locale)
   );
   const titre = link ? `<a href="${escapeHtml(link)}">${titreSafe}</a>` : titreSafe;
   const lieu = event.lieu ? escapeHtml(event.lieu) : "";
@@ -210,7 +205,7 @@ export async function sendWeeklyEmails({ dryRun, onLog }: SendWeeklyEmailsOption
       .eq("recoit_email_hebdo", true),
     supabase
       .from("events")
-      .select("id, titre, description, type, discipline, ville, date, date_fin, lieu, titre_en, titre_el, titre_nl, description_en, description_el, description_nl")
+      .select("id, titre, description, type, discipline, ville, date, date_fin, lieu, traductions")
       .eq("statut", "publie")
       // Ce qui ouvre dans la semaine, et les expositions qui y ferment.
       .or(

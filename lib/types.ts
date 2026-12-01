@@ -37,13 +37,12 @@ export interface ArtEvent {
   lng?: number;
   coutType?: CoutType | null;
   coutDetail?: string | null;
-  titreEn?: string | null;
-  titreEl?: string | null;
-  descriptionEn?: string | null;
-  descriptionEl?: string | null;
-  titreNl?: string | null;
-  descriptionNl?: string | null;
+  traductions?: Traductions;
 }
+
+// Traductions automatiques d'un événement, par langue (colonne events.traductions,
+// migration 0042) : { en: { titre, description }, el: {…}, … }.
+export type Traductions = Partial<Record<string, { titre?: string; description?: string }>>;
 
 // Valeurs canoniques stockées en base — l'affichage localisé vit dans
 // lib/i18n/dictionary.ts (eventTypeLabels, disciplineLabels, etc.).
