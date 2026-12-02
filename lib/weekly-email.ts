@@ -54,11 +54,43 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+// Rubriques de l'e-mail (retour de Markella, 02/12) : ce qui ouvre dans la
+// semaine, les expositions déjà ouvertes qui continuent, et celles qui ferment
+// dans les 7 jours.
+export interface WeeklySections {
+  opening: EventRow[];
+  onView: EventRow[];
+  lastChance: EventRow[];
+}
+
+// Au plus quelques expositions « toujours à voir », pour garder l'e-mail court.
+const ON_VIEW_MAX = 5;
+
+export function splitSections(events: EventRow[], now: Date, in7Days: Date): WeeklySections {
+  const t = now.getTime();
+  const end = in7Days.getTime();
+  const opening: EventRow[] = [];
+  const onView: EventRow[] = [];
+  const lastChance: EventRow[] = [];
+  for (const e of events) {
+    const start = new Date(e.date).getTime();
+    const close = e.date_fin ? new Date(e.date_fin).getTime() : null;
+    if (start >= t && start < end) opening.push(e);
+    else if (start < t && close !== null && close >= t && close < end) lastChance.push(e);
+    else if (start < t && close !== null && close >= end) onView.push(e);
+  }
+  opening.sort((a, b) => a.date.localeCompare(b.date));
+  lastChance.sort((a, b) => a.date_fin!.localeCompare(b.date_fin!));
+  // Les plus récemment ouvertes d'abord : ce sont les moins connues.
+  onView.sort((a, b) => b.date.localeCompare(a.date));
+  return { opening, onView: onView.slice(0, ON_VIEW_MAX), lastChance };
+}
+
 function eventHtml(event: EventRow, locale: Locale, siteUrl: string | undefined): string {
   const t = dictionaries[locale];
   const date =
     event.date_fin && new Date(event.date).getTime() < Date.now()
-      ? t.evenements.until(formatInVille(event.date_fin, event.ville as Ville, { day: "numeric", month: "long" }, locale))
+      ? t.evenements.until(formatInVille(event.date_fin, event.ville as Ville, { weekday: "long", day: "numeric", month: "long" }, locale))
       : formatInVille(
           event.date,
           event.ville as Ville,
@@ -96,27 +128,33 @@ function freeDaysHtml(freeDays: FreeDay[], ville: Ville, locale: Locale): string
       ${lines.join("")}`;
 }
 
-function digestHtml(
+function sectionHtml(title: string, events: EventRow[], locale: Locale, siteUrl: string | undefined): string {
+  if (events.length === 0) return "";
+  return `
+      <p style="margin: 24px 0 8px; padding-bottom: 6px; border-bottom: 1px solid #12110e; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 13px;">${escapeHtml(title)}</p>
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        ${events.map((e) => eventHtml(e, locale, siteUrl)).join("")}
+      </ul>`;
+}
+
+export function digestHtml(
   nom: string,
   ville: string,
-  events: EventRow[],
+  sections: WeeklySections,
   locale: Locale,
   siteUrl: string | undefined,
   communityLine: string | null,
   freeDays: string
 ): string {
   const t = dictionaries[locale];
+  const any = sections.opening.length + sections.onView.length + sections.lastChance.length > 0;
   return `
     <div style="font-family: sans-serif; max-width: 480px;">
       <p>${escapeHtml(t.weeklyEmail.greeting(nom || ""))}</p>
-      ${
-        events.length > 0
-          ? `<p>${escapeHtml(t.weeklyEmail.intro(ville))}</p>
-      <ul style="list-style: none; padding: 0;">
-        ${events.map((e) => eventHtml(e, locale, siteUrl)).join("")}
-      </ul>`
-          : ""
-      }
+      ${any ? `<p>${escapeHtml(t.weeklyEmail.intro(ville))}</p>` : ""}
+      ${sectionHtml(t.weeklyEmail.sectionOpening, sections.opening, locale, siteUrl)}
+      ${sectionHtml(t.weeklyEmail.sectionOnView, sections.onView, locale, siteUrl)}
+      ${sectionHtml(t.weeklyEmail.sectionLastChance, sections.lastChance, locale, siteUrl)}
       ${freeDays}
       ${communityLine ? `<p style="margin-top: 16px; color: #444;">${escapeHtml(communityLine)}</p>` : ""}
     </div>`;
@@ -207,9 +245,11 @@ export async function sendWeeklyEmails({ dryRun, onLog }: SendWeeklyEmailsOption
       .from("events")
       .select("id, titre, description, type, discipline, ville, date, date_fin, lieu, traductions")
       .eq("statut", "publie")
-      // Ce qui ouvre dans la semaine, et les expositions qui y ferment.
+      // Ce qui ouvre dans la semaine, et les expositions déjà ouvertes qui ne
+      // sont pas terminées (réparties ensuite entre « dernière chance » et
+      // « toujours à voir » par splitSections).
       .or(
-        `and(date.gte.${now.toISOString()},date.lt.${in7Days.toISOString()}),and(date_fin.gte.${now.toISOString()},date_fin.lt.${in7Days.toISOString()})`
+        `and(date.gte.${now.toISOString()},date.lt.${in7Days.toISOString()}),and(date.lt.${now.toISOString()},date_fin.gte.${now.toISOString()})`
       )
       .order("date", { ascending: true }),
     supabase.from("matching_tags").select("user_id, tag, created_at"),
@@ -279,10 +319,16 @@ export async function sendWeeklyEmails({ dryRun, onLog }: SendWeeklyEmailsOption
           (e.discipline !== null && profile.disciplines.includes(e.discipline)))
     );
 
+    const sections = splitSections(relevant, now, in7Days);
+    const listed = sections.opening.length + sections.onView.length + sections.lastChance.length;
+    // Sans nouveauté (rien n'ouvre ni ne ferme), les expositions « toujours à
+    // voir » seules ne justifient pas un e-mail : on garde la règle d'avant.
+    const hasNews = sections.opening.length + sections.lastChance.length > 0;
+
     // Une gratuité vaut un email à elle seule, quelle que soit la discipline.
     const freeDays = upcomingFreeDays(profile.ville as Ville, now.getTime());
 
-    if (relevant.length === 0 && freeDays.length === 0) {
+    if (!hasNews && freeDays.length === 0) {
       skipped += 1;
       continue;
     }
@@ -296,7 +342,7 @@ export async function sendWeeklyEmails({ dryRun, onLog }: SendWeeklyEmailsOption
     const t = dictionaries[locale];
     const villeLabel = t.villeLabels[profile.ville as Ville] ?? profile.ville;
     const subject =
-      relevant.length > 0 ? t.weeklyEmail.subject(relevant.length, villeLabel) : t.freeDays.emailSubject(villeLabel);
+      listed > 0 ? t.weeklyEmail.subject(listed, villeLabel) : t.freeDays.emailSubject(villeLabel);
     const communityLine =
       newMatchCount > 0 || newMessageCount > 0
         ? t.weeklyEmail.communityLine(newMatchCount, newMessageCount, villeLabel)
@@ -304,7 +350,7 @@ export async function sendWeeklyEmails({ dryRun, onLog }: SendWeeklyEmailsOption
     const html = digestHtml(
       profile.nom,
       villeLabel,
-      relevant,
+      sections,
       locale,
       SITE_URL,
       communityLine,
@@ -313,7 +359,7 @@ export async function sendWeeklyEmails({ dryRun, onLog }: SendWeeklyEmailsOption
 
     if (effectiveDryRun) {
       log(
-        `[dry-run] ${email} (${locale}) — ${subject}${communityLine ? ` | ${communityLine}` : ""}${
+        `[dry-run] ${email} (${locale}) — ${subject} [ouvertures ${sections.opening.length}, dernière chance ${sections.lastChance.length}, toujours à voir ${sections.onView.length}]${communityLine ? ` | ${communityLine}` : ""}${
           freeDays.length > 0 ? ` | gratuit : ${freeDays.map((f) => f.rule.lieu).join(", ")}` : ""
         }`
       );

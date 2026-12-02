@@ -285,6 +285,9 @@ export interface Dictionary {
     subject: (count: number, ville: string) => string;
     greeting: (nom: string) => string;
     intro: (ville: string) => string;
+    sectionOpening: string;
+    sectionOnView: string;
+    sectionLastChance: string;
     communityLine: (matches: number, messages: number, ville: string) => string;
   };
 
@@ -745,6 +748,9 @@ export const fr: Dictionary = {
     subject: (count, ville) => `${count} événement${count > 1 ? "s" : ""} à ${ville} cette semaine — Kamissa`,
     greeting: (nom) => `Bonjour ${nom},`,
     intro: (ville) => `Voici les événements à ${ville} pour les 7 prochains jours :`,
+    sectionOpening: "Vernissages et ouvertures de la semaine",
+    sectionOnView: "Toujours à voir",
+    sectionLastChance: "Dernière chance",
     communityLine: (matches, messages, ville) => {
       const parts: string[] = [];
       if (matches > 0) {
@@ -1210,6 +1216,9 @@ export const en: Dictionary = {
     subject: (count, ville) => `${count} event${count > 1 ? "s" : ""} in ${ville} this week — Kamissa`,
     greeting: (nom) => `Hi ${nom},`,
     intro: (ville) => `Here are the events in ${ville} for the next 7 days:`,
+    sectionOpening: "Openings this week",
+    sectionOnView: "Still on view",
+    sectionLastChance: "Last chance to visit",
     communityLine: (matches, messages, ville) => {
       const parts: string[] = [];
       if (matches > 0) {
@@ -1678,6 +1687,9 @@ export const el: Dictionary = {
     subject: (count, ville) => `${count} εκδήλωση${count > 1 ? "εις" : ""} στην ${ville} αυτή την εβδομάδα — Kamissa`,
     greeting: (nom) => `Γεια σου ${nom},`,
     intro: (ville) => `Ορίστε οι εκδηλώσεις στην ${ville} για τις επόμενες 7 μέρες:`,
+    sectionOpening: "Εγκαίνια και ανοίγματα της εβδομάδας",
+    sectionOnView: "Ακόμη σε προβολή",
+    sectionLastChance: "Τελευταία ευκαιρία",
     communityLine: (matches, messages, ville) => {
       const parts: string[] = [];
       if (matches > 0) parts.push(`${matches} νέες αντιστοιχίσεις με αυτό που ψάχνεις`);
@@ -2137,6 +2149,9 @@ export const nl: Dictionary = {
     subject: (count, ville) => `${count} evenement${count > 1 ? "en" : ""} in ${ville} deze week — Kamissa`,
     greeting: (nom) => `Hoi ${nom},`,
     intro: (ville) => `Dit zijn de evenementen in ${ville} voor de komende 7 dagen:`,
+    sectionOpening: "Openingen van de week",
+    sectionOnView: "Nog te zien",
+    sectionLastChance: "Laatste kans",
     communityLine: (matches, messages, ville) => {
       const parts: string[] = [];
       if (matches > 0) {
@@ -2600,6 +2615,9 @@ export const es: Dictionary = {
     subject: (count, ville) => `${count} evento${count > 1 ? "s" : ""} en ${ville} esta semana — Kamissa`,
     greeting: (nom) => `Hola, ${nom}:`,
     intro: (ville) => `Estos son los eventos en ${ville} para los próximos 7 días:`,
+    sectionOpening: "Inauguraciones de la semana",
+    sectionOnView: "Todavía en cartel",
+    sectionLastChance: "Última oportunidad",
     communityLine: (matches, messages, ville) => {
       const parts: string[] = [];
       if (matches > 0) {
@@ -3063,6 +3081,9 @@ export const de: Dictionary = {
     subject: (count, ville) => `${count} Event${count > 1 ? "s" : ""} in ${ville} diese Woche — Kamissa`,
     greeting: (nom) => `Hallo ${nom},`,
     intro: (ville) => `Hier sind die Events in ${ville} für die nächsten 7 Tage:`,
+    sectionOpening: "Eröffnungen der Woche",
+    sectionOnView: "Noch zu sehen",
+    sectionLastChance: "Letzte Gelegenheit",
     communityLine: (matches, messages, ville) => {
       const parts: string[] = [];
       if (matches > 0) {
@@ -3526,6 +3547,9 @@ export const it: Dictionary = {
     subject: (count, ville) => `${count} event${count > 1 ? "i" : "o"} a ${ville} questa settimana — Kamissa`,
     greeting: (nom) => `Ciao ${nom},`,
     intro: (ville) => `Ecco gli eventi a ${ville} nei prossimi 7 giorni:`,
+    sectionOpening: "Inaugurazioni della settimana",
+    sectionOnView: "Ancora visibili",
+    sectionLastChance: "Ultima occasione",
     communityLine: (matches, messages, ville) => {
       const parts: string[] = [];
       if (matches > 0) {
@@ -3989,6 +4013,9 @@ export const pt: Dictionary = {
     subject: (count, ville) => `${count} evento${count > 1 ? "s" : ""} em ${ville} esta semana — Kamissa`,
     greeting: (nom) => `Olá ${nom},`,
     intro: (ville) => `Estes são os eventos em ${ville} para os próximos 7 dias:`,
+    sectionOpening: "Inaugurações da semana",
+    sectionOnView: "Ainda em exibição",
+    sectionLastChance: "Última oportunidade",
     communityLine: (matches, messages, ville) => {
       const parts: string[] = [];
       if (matches > 0) {
